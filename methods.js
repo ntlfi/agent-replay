@@ -192,7 +192,7 @@ async function init() {
     const response = await fetch('./data/methods.json');
     if (!response.ok) throw new Error(`Methods returned HTTP ${response.status}`);
     DATA = await response.json();
-    $('#method-eyebrow').textContent = `ON THE RESULTS PLOT · ${DATA.methods.length} METHODS`;
+    $('#method-eyebrow').textContent = 'ON THE RESULTS PLOT';
     buildMap();
     buildActorKey();
     buildInputsKey();
