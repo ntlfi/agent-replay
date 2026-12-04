@@ -1,4 +1,4 @@
-// Phase race: the four plotted methods on DSPy 8394, started at the same moment.
+// Phase race: the four plotted methods on one task, started at the same moment.
 // Data: data/race.json (scripts/export_replay.py). Round N = each method's N-th plotted round.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -9,7 +9,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 // Same validated categorical palette as the Statistics page (light surface).
 const COLORS = { dn_v3: '#257de0', dynamic: '#f47230', native: '#00b894', independent: '#f2a600' };
 const ORDER = ['native', 'independent', 'dynamic', 'dn_v3'];
-const RACE = { time: 0, playing: false, last: null, speed: 45, max: 360, rows: [], round: 0, data: null };
+const RACE = { time: 0, playing: false, last: null, speed: 45, max: 360, rows: [], round: 0, task: 0, data: null };
 
 const raceX = (t) => (clamp(t, 0, RACE.max) / RACE.max) * 1000;
 const placeX = (t) => `calc(${(clamp(t, 0, RACE.max) / RACE.max).toFixed(4)} * (100% - var(--flag-room)))`;
@@ -64,7 +64,7 @@ function raceRow(m) {
 }
 
 function buildRace() {
-  const round = RACE.data.rounds[RACE.round];
+  const round = RACE.data.tasks[RACE.task].rounds[RACE.round];
   const methods = ORDER.map((id) => round.methods.find((m) => m.id === id)).filter(Boolean);
   RACE.max = Math.ceil((Math.max(...methods.map((m) => m.elapsed)) + 20) / 60) * 60;
   RACE.rows = methods.map(raceRow);
@@ -143,7 +143,15 @@ async function initRace() {
     $('#race-rows').innerHTML = '<p class="loading-copy">The race data could not load.</p>';
     return;
   }
-  $('#race-rounds').innerHTML = RACE.data.rounds.map((r, i) => `<button type="button" class="round-button" data-round="${i}" aria-pressed="false">Round ${r.index}</button>`).join('');
+  const taskSelect = $('#race-task');
+  taskSelect.innerHTML = RACE.data.tasks.map((t, i) => `<option value="${i}">${escapeHTML(t.label)}</option>`).join('');
+  RACE.task = Math.max(0, RACE.data.tasks.findIndex((t) => t.key === RACE.data.defaultTask));
+  taskSelect.value = String(RACE.task);
+  taskSelect.addEventListener('change', () => { RACE.task = Number(taskSelect.value); buildRace(); startRace(); });
+  const speedSelect = $('#race-speed');
+  RACE.speed = Number(speedSelect.value);
+  speedSelect.addEventListener('change', () => { RACE.speed = Number(speedSelect.value); });
+  $('#race-rounds').innerHTML = RACE.data.tasks[RACE.task].rounds.map((r, i) => `<button type="button" class="round-button" data-round="${i}" aria-pressed="false">Round ${r.index}</button>`).join('');
   $$('#race-rounds button').forEach((b) => b.addEventListener('click', () => { RACE.round = Number(b.dataset.round); buildRace(); startRace(); }));
   $('#race-replay').addEventListener('click', startRace);
   let resizeTimer;

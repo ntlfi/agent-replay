@@ -53,9 +53,9 @@
       <div class="method-list" id="method-list" aria-live="polite"></div>
     </section>
     <section class="race-section" id="race" aria-labelledby="race-title">
-      <div class="section-title"><span class="section-num">03</span><h2 id="race-title">Phase <em>race</em></h2><p>All four methods on DSPy task 8394, started at the same moment. Each line shows when a phase begins and how long it takes. Pick a round to replay it.</p></div>
+      <div class="section-title"><span class="section-num">03</span><h2 id="race-title">Phase <em>race</em></h2><p>All four methods on one task, started at the same moment. Each line shows when a phase begins and how long it takes. Pick a task, a round and a speed.</p></div>
       <div class="race" id="race-chart">
-        <div class="race-top"><span class="race-clock mono" id="race-clock">0:00</span><div class="race-controls"><div class="race-rounds" id="race-rounds" role="group" aria-label="Round"></div><button class="ghost-button" id="race-replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>Replay race</button></div></div>
+        <div class="race-top"><span class="race-clock mono" id="race-clock">0:00</span><div class="race-controls"><label class="race-field"><span>Task</span><select id="race-task"></select></label><div class="race-rounds" id="race-rounds" role="group" aria-label="Round"></div><label class="race-field"><span>Speed</span><select id="race-speed"><option value="15">15×</option><option value="30">30×</option><option value="45" selected>45×</option><option value="90">90×</option><option value="180">180×</option></select></label><button class="ghost-button" id="race-replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>Replay race</button></div></div>
         <div class="race-axis" aria-hidden="true"><span></span><div id="race-ticks"></div></div>
         <div class="race-rows" id="race-rows"></div>
         <ul class="race-key" aria-label="Legend">

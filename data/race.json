@@ -1,624 +1,5853 @@
 {
- "task": "DSPy 8394, features 3 and 4",
- "rounds": [
+ "defaultTask": "dspy_task#8394",
+ "tasks": [
   {
-   "index": 1,
-   "methods": [
+   "key": "dottxt_ai_outlines_task#1655",
+   "label": "Outlines 1655",
+   "rounds": [
     {
-     "id": "native",
-     "round": 0,
-     "elapsed": 472.8,
-     "passed": false,
-     "result": "0/2 features",
-     "pre": null,
-     "messages": [],
-     "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
-     "lanes": [
+     "index": 1,
+     "methods": [
       {
-       "label": "Agent",
-       "start": 0,
-       "end": 472.8,
-       "kind": "work"
-      }
-     ],
-     "stops": [],
-     "phases": [
+       "id": "native",
+       "round": 0,
+       "elapsed": 77.4,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 77.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 77.4,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
       {
-       "label": "Build and test",
-       "seconds": 472.8,
-       "detail": "only the total time was recorded"
+       "id": "independent",
+       "round": 0,
+       "elapsed": 263.6,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 263.6,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 263.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 263.6,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 263.6,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 250.54,
+       "passed": true,
+       "result": "164/164 tests",
+       "pre": {
+        "label": "plan",
+        "end": 3.11
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 3.11,
+         "end": 184.44,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 3.11,
+         "end": 250.5,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 3.1
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 247.4,
+         "detail": "agents finished at 184 s and 251 s; 0 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/dottxt_ai_outlines_task/1655/f7_f10",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 127.85,
+       "passed": true,
+       "result": "164/164 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.67
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.67,
+         "end": 126.58,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.67,
+         "end": 126.59,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.77,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 70.77,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 126.58,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.7
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 120.9,
+         "detail": "2 check rounds; includes 11 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/dottxt_ai_outlines_task_1655_f7_f10_s0_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "label": "Single agent"
+     ]
     },
     {
-     "id": "independent",
-     "round": 0,
-     "elapsed": 235.9,
-     "passed": false,
-     "result": "0/2 features",
-     "pre": null,
-     "messages": [],
-     "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
-     "lanes": [
+     "index": 2,
+     "methods": [
       {
-       "label": "Agent 1",
-       "start": 0,
-       "end": 235.9,
-       "kind": "work"
+       "id": "native",
+       "round": 1,
+       "elapsed": 33.6,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 33.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 33.6,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Agent 2",
-       "start": 0,
-       "end": 235.9,
-       "kind": "work"
-      }
-     ],
-     "stops": [
-      {
-       "t": 235.9,
-       "lane": "mid",
-       "label": "merge conflict"
-      }
-     ],
-     "phases": [
-      {
-       "label": "Build separately",
-       "seconds": 235.9,
-       "detail": "only the pair's total time was recorded"
+       "id": "independent",
+       "round": 1,
+       "elapsed": 120.4,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 120.4,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 120.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 120.4,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 120.4,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
       },
       {
-       "label": "Merge",
-       "seconds": null,
-       "detail": "merge conflict when graded, off the clock"
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 146.19,
+       "passed": true,
+       "result": "164/164 tests",
+       "pre": {
+        "label": "plan",
+        "end": 4.61
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 4.61,
+         "end": 93.78,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 4.61,
+         "end": 146.14,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 130.02,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 4.6
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 141.5,
+         "detail": "agents finished at 94 s and 146 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/dottxt_ai_outlines_task/1655/f7_f10",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 120.7,
+       "passed": true,
+       "result": "164/164 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.88
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.88,
+         "end": 119.34,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.88,
+         "end": 119.36,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 10.47,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 56.47,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 119.34,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 116.25,
+         "from": "agent1"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.9
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 113.5,
+         "detail": "2 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.4
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/dottxt_ai_outlines_task_1655_f7_f10_s1_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "label": "Two agents, no communication"
+     ]
     },
     {
-     "id": "dynamic",
-     "round": 0,
-     "elapsed": 654.96,
-     "passed": true,
-     "result": "24/24 tests",
-     "pre": {
-      "label": "plan",
-      "end": 3.31
-     },
-     "lanes": [
+     "index": 3,
+     "methods": [
       {
-       "label": "Agent 1",
-       "start": 3.31,
-       "end": 457.61,
-       "kind": "work"
+       "id": "native",
+       "round": 2,
+       "elapsed": 119.9,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 119.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 119.9,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Agent 2",
-       "start": 3.31,
-       "end": 654.86,
-       "kind": "work"
+       "id": "independent",
+       "round": 2,
+       "elapsed": 138.7,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 138.7,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 138.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 138.7,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 138.7,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 100.24,
+       "passed": true,
+       "result": "164/164 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.98
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.98,
+         "end": 55.78,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.98,
+         "end": 100.19,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 82.8,
+         "lane": "mid",
+         "label": "reassign"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.0
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 98.2,
+         "detail": "agents finished at 56 s and 100 s; 1 controller check-ins, 1 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/dottxt_ai_outlines_task/1655/f7_f10",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 93.84,
+       "passed": true,
+       "result": "164/164 tests",
+       "pre": {
+        "label": "setup",
+        "end": 6.64
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 6.64,
+         "end": 92.43,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 6.64,
+         "end": 92.45,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 7.08,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 72.08,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 92.43,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 6.6
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 85.8,
+         "detail": "2 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.4
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/dottxt_ai_outlines_task_1655_f7_f10_s3_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "stops": [
-      {
-       "t": 344.35,
-       "lane": "mid",
-       "label": "controller"
-      },
-      {
-       "t": 606.32,
-       "lane": "mid",
-       "label": ""
-      }
-     ],
-     "messages": [],
-     "phases": [
-      {
-       "label": "Plan",
-       "seconds": 3.3
-      },
-      {
-       "label": "Build in parallel",
-       "seconds": 651.5,
-       "detail": "agents finished at 458 s and 655 s; 2 controller check-ins, 0 reassignments"
-      }
-     ],
-     "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/dspy_task/8394/f3_f4",
-     "label": "Dynamic reassignment"
-    },
-    {
-     "id": "dn_v3",
-     "round": 0,
-     "elapsed": 177.84,
-     "passed": true,
-     "result": "24/24 tests",
-     "pre": {
-      "label": "setup",
-      "end": 12.41
-     },
-     "lanes": [
-      {
-       "label": "Coder",
-       "start": 12.41,
-       "end": 171.91,
-       "kind": "work"
-      },
-      {
-       "label": "Tester",
-       "start": 12.41,
-       "end": 171.93,
-       "kind": "check"
-      }
-     ],
-     "stops": [
-      {
-       "t": 12.86,
-       "lane": 1,
-       "label": "checks"
-      },
-      {
-       "t": 85.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 101.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 126.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 171.91,
-       "lane": 0,
-       "label": "submit"
-      }
-     ],
-     "messages": [
-      {
-       "t": 63.64,
-       "from": "agent1"
-      }
-     ],
-     "phases": [
-      {
-       "label": "Setup",
-       "seconds": 12.4
-      },
-      {
-       "label": "Code, with live checks",
-       "seconds": 159.5,
-       "detail": "4 check rounds"
-      },
-      {
-       "label": "Freeze submission",
-       "seconds": 5.9
-      }
-     ],
-     "source": "results/cooper_v41_driver_navigator_v3/trials/dspy_task_8394_f3_f4_s0_v41_dn3",
-     "label": "Coder + live tester"
+     ]
     }
    ]
   },
   {
-   "index": 2,
-   "methods": [
+   "key": "dspy_task#8394",
+   "label": "DSPy 8394",
+   "rounds": [
     {
-     "id": "native",
-     "round": 1,
-     "elapsed": 210.0,
-     "passed": true,
-     "result": "2/2 features",
-     "pre": null,
-     "messages": [],
-     "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
-     "lanes": [
+     "index": 1,
+     "methods": [
       {
-       "label": "Agent",
-       "start": 0,
-       "end": 210.0,
-       "kind": "work"
-      }
-     ],
-     "stops": [],
-     "phases": [
+       "id": "native",
+       "round": 0,
+       "elapsed": 472.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 472.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 472.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
       {
-       "label": "Build and test",
-       "seconds": 210.0,
-       "detail": "only the total time was recorded"
+       "id": "independent",
+       "round": 0,
+       "elapsed": 235.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 235.9,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 235.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 235.9,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 235.9,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 654.96,
+       "passed": true,
+       "result": "24/24 tests",
+       "pre": {
+        "label": "plan",
+        "end": 3.31
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 3.31,
+         "end": 457.61,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 3.31,
+         "end": 654.86,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 344.35,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 606.32,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 3.3
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 651.5,
+         "detail": "agents finished at 458 s and 655 s; 2 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/dspy_task/8394/f3_f4",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 177.84,
+       "passed": true,
+       "result": "24/24 tests",
+       "pre": {
+        "label": "setup",
+        "end": 12.41
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 12.41,
+         "end": 171.91,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 12.41,
+         "end": 171.93,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 12.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 85.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 101.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 126.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 171.91,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 63.64,
+         "from": "agent1"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 12.4
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 159.5,
+         "detail": "4 check rounds; includes 5 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 5.9
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/dspy_task_8394_f3_f4_s0_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "label": "Single agent"
+     ]
     },
     {
-     "id": "independent",
-     "round": 1,
-     "elapsed": 320.4,
-     "passed": false,
-     "result": "0/2 features",
-     "pre": null,
-     "messages": [],
-     "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
-     "lanes": [
+     "index": 2,
+     "methods": [
       {
-       "label": "Agent 1",
-       "start": 0,
-       "end": 320.4,
-       "kind": "work"
+       "id": "native",
+       "round": 1,
+       "elapsed": 210.0,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 210.0,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 210.0,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Agent 2",
-       "start": 0,
-       "end": 320.4,
-       "kind": "work"
-      }
-     ],
-     "stops": [
-      {
-       "t": 320.4,
-       "lane": "mid",
-       "label": "merge conflict"
-      }
-     ],
-     "phases": [
-      {
-       "label": "Build separately",
-       "seconds": 320.4,
-       "detail": "only the pair's total time was recorded"
+       "id": "independent",
+       "round": 1,
+       "elapsed": 320.4,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 320.4,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 320.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 320.4,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 320.4,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
       },
       {
-       "label": "Merge",
-       "seconds": null,
-       "detail": "merge conflict when graded, off the clock"
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 392.19,
+       "passed": false,
+       "result": "23/24 tests",
+       "pre": {
+        "label": "plan",
+        "end": 3.58
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 3.58,
+         "end": 310.49,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 3.58,
+         "end": 392.14,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 128.61,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 3.6
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 388.6,
+         "detail": "agents finished at 310 s and 392 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/dspy_task/8394/f3_f4",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 151.7,
+       "passed": true,
+       "result": "24/24 tests",
+       "pre": {
+        "label": "setup",
+        "end": 12.28
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 12.28,
+         "end": 148.83,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 12.28,
+         "end": 149.94,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 12.29,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 85.29,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 103.29,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 122.29,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 148.83,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 57.6,
+         "from": "agent1"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 12.3
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 136.5,
+         "detail": "4 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 2.9
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/dspy_task_8394_f3_f4_s1_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "label": "Two agents, no communication"
+     ]
     },
     {
-     "id": "dynamic",
-     "round": 1,
-     "elapsed": 392.19,
-     "passed": false,
-     "result": "23/24 tests",
-     "pre": {
-      "label": "plan",
-      "end": 3.58
-     },
-     "lanes": [
+     "index": 3,
+     "methods": [
       {
-       "label": "Agent 1",
-       "start": 3.58,
-       "end": 310.49,
-       "kind": "work"
+       "id": "native",
+       "round": 2,
+       "elapsed": 111.6,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 111.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 111.6,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Agent 2",
-       "start": 3.58,
-       "end": 392.14,
-       "kind": "work"
+       "id": "independent",
+       "round": 2,
+       "elapsed": 447.4,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 447.4,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 447.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 447.4,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 447.4,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 320.0,
+       "passed": false,
+       "result": "23/24 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.53
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.53,
+         "end": 142.48,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.53,
+         "end": 319.95,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 83.33,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 184.32,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.5
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 317.4,
+         "detail": "agents finished at 142 s and 320 s; 2 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/dspy_task/8394/f3_f4",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 438.18,
+       "passed": true,
+       "result": "24/24 tests",
+       "pre": {
+        "label": "setup",
+        "end": 12.78
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 12.78,
+         "end": 436.47,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 12.78,
+         "end": 436.51,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 12.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 177.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 193.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 213.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 233.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 301.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 325.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 343.86,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 436.47,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 243.54,
+         "from": "agent2"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 12.8
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 423.7,
+         "detail": "8 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.7
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/dspy_task_8394_f3_f4_s3_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "stops": [
-      {
-       "t": 128.61,
-       "lane": "mid",
-       "label": "controller"
-      }
-     ],
-     "messages": [],
-     "phases": [
-      {
-       "label": "Plan",
-       "seconds": 3.6
-      },
-      {
-       "label": "Build in parallel",
-       "seconds": 388.6,
-       "detail": "agents finished at 310 s and 392 s; 1 controller check-ins, 0 reassignments"
-      }
-     ],
-     "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/dspy_task/8394/f3_f4",
-     "label": "Dynamic reassignment"
-    },
-    {
-     "id": "dn_v3",
-     "round": 1,
-     "elapsed": 151.7,
-     "passed": true,
-     "result": "24/24 tests",
-     "pre": {
-      "label": "setup",
-      "end": 12.28
-     },
-     "lanes": [
-      {
-       "label": "Coder",
-       "start": 12.28,
-       "end": 148.83,
-       "kind": "work"
-      },
-      {
-       "label": "Tester",
-       "start": 12.28,
-       "end": 149.94,
-       "kind": "check"
-      }
-     ],
-     "stops": [
-      {
-       "t": 12.29,
-       "lane": 1,
-       "label": "checks"
-      },
-      {
-       "t": 85.29,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 103.29,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 122.29,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 148.83,
-       "lane": 0,
-       "label": "submit"
-      }
-     ],
-     "messages": [
-      {
-       "t": 57.6,
-       "from": "agent1"
-      }
-     ],
-     "phases": [
-      {
-       "label": "Setup",
-       "seconds": 12.3
-      },
-      {
-       "label": "Code, with live checks",
-       "seconds": 136.5,
-       "detail": "4 check rounds"
-      },
-      {
-       "label": "Freeze submission",
-       "seconds": 2.9
-      }
-     ],
-     "source": "results/cooper_v41_driver_navigator_v3/trials/dspy_task_8394_f3_f4_s1_v41_dn3",
-     "label": "Coder + live tester"
+     ]
     }
    ]
   },
   {
-   "index": 3,
-   "methods": [
+   "key": "go_chi_task#26",
+   "label": "chi 26",
+   "rounds": [
     {
-     "id": "native",
-     "round": 2,
-     "elapsed": 111.6,
-     "passed": false,
-     "result": "0/2 features",
-     "pre": null,
-     "messages": [],
-     "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
-     "lanes": [
+     "index": 1,
+     "methods": [
       {
-       "label": "Agent",
-       "start": 0,
-       "end": 111.6,
-       "kind": "work"
-      }
-     ],
-     "stops": [],
-     "phases": [
+       "id": "native",
+       "round": 0,
+       "elapsed": 218.8,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 218.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 218.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
       {
-       "label": "Build and test",
-       "seconds": 111.6,
-       "detail": "only the total time was recorded"
+       "id": "independent",
+       "round": 0,
+       "elapsed": 194.3,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 194.3,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 194.3,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 194.3,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 194.3,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 161.06,
+       "passed": true,
+       "result": "4/4 tests",
+       "pre": {
+        "label": "plan",
+        "end": 3.13
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 3.13,
+         "end": 161.02,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 3.13,
+         "end": 153.71,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 124.06,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 3.1
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 157.9,
+         "detail": "agents finished at 161 s and 154 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/go_chi_task/26/f1_f2",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 206.75,
+       "passed": true,
+       "result": "4/4 tests",
+       "pre": {
+        "label": "setup",
+        "end": 3.18
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 3.18,
+         "end": 205.85,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 3.18,
+         "end": 205.87,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 3.18,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 105.13,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 125.13,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 168.13,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 205.85,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 3.2
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 202.7,
+         "detail": "4 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 0.9
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/go_chi_task_26_f1_f2_s0_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "label": "Single agent"
+     ]
     },
     {
-     "id": "independent",
-     "round": 2,
-     "elapsed": 447.4,
-     "passed": false,
-     "result": "0/2 features",
-     "pre": null,
-     "messages": [],
-     "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
-     "lanes": [
+     "index": 2,
+     "methods": [
       {
-       "label": "Agent 1",
-       "start": 0,
-       "end": 447.4,
-       "kind": "work"
+       "id": "native",
+       "round": 1,
+       "elapsed": 177.5,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 177.5,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 177.5,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Agent 2",
-       "start": 0,
-       "end": 447.4,
-       "kind": "work"
-      }
-     ],
-     "stops": [
-      {
-       "t": 447.4,
-       "lane": "mid",
-       "label": "merge conflict"
-      }
-     ],
-     "phases": [
-      {
-       "label": "Build separately",
-       "seconds": 447.4,
-       "detail": "only the pair's total time was recorded"
+       "id": "independent",
+       "round": 1,
+       "elapsed": 486.5,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 486.5,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 486.5,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 486.5,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 486.5,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
       },
       {
-       "label": "Merge",
-       "seconds": null,
-       "detail": "merge conflict when graded, off the clock"
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 466.4,
+       "passed": true,
+       "result": "4/4 tests",
+       "pre": {
+        "label": "plan",
+        "end": 3.43
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 3.43,
+         "end": 409.13,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 3.43,
+         "end": 466.35,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 64.74,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 167.71,
+         "lane": "mid",
+         "label": ""
+        },
+        {
+         "t": 271.87,
+         "lane": "mid",
+         "label": ""
+        },
+        {
+         "t": 373.51,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 3.4
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 462.9,
+         "detail": "agents finished at 409 s and 466 s; 4 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/go_chi_task/26/f1_f2",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 159.16,
+       "passed": true,
+       "result": "4/4 tests",
+       "pre": {
+        "label": "setup",
+        "end": 3.22
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 3.22,
+         "end": 158.29,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 3.22,
+         "end": 158.3,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 3.22,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 92.94,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 110.94,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 127.94,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 158.29,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 105.54,
+         "from": "agent2"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 3.2
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 155.1,
+         "detail": "4 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 0.9
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/go_chi_task_26_f1_f2_s1_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "label": "Two agents, no communication"
+     ]
     },
     {
-     "id": "dynamic",
-     "round": 2,
-     "elapsed": 320.0,
-     "passed": false,
-     "result": "23/24 tests",
-     "pre": {
-      "label": "plan",
-      "end": 2.53
-     },
-     "lanes": [
+     "index": 3,
+     "methods": [
       {
-       "label": "Agent 1",
-       "start": 2.53,
-       "end": 142.48,
-       "kind": "work"
+       "id": "native",
+       "round": 2,
+       "elapsed": 200.9,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 200.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 200.9,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Agent 2",
-       "start": 2.53,
-       "end": 319.95,
-       "kind": "work"
-      }
-     ],
-     "stops": [
-      {
-       "t": 83.33,
-       "lane": "mid",
-       "label": "controller"
+       "id": "independent",
+       "round": 2,
+       "elapsed": 450.1,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 450.1,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 450.1,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 450.1,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 450.1,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
       },
       {
-       "t": 184.32,
-       "lane": "mid",
-       "label": ""
-      }
-     ],
-     "messages": [],
-     "phases": [
-      {
-       "label": "Plan",
-       "seconds": 2.5
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 197.11,
+       "passed": false,
+       "result": "failed",
+       "pre": {
+        "label": "plan",
+        "end": 1.97
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.97,
+         "end": 197.05,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.97,
+         "end": 97.02,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 82.77,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 183.79,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.0
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 195.1,
+         "detail": "agents finished at 197 s and 97 s; 2 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/go_chi_task/26/f1_f2",
+       "label": "Dynamic reassignment"
       },
       {
-       "label": "Build in parallel",
-       "seconds": 317.4,
-       "detail": "agents finished at 142 s and 320 s; 2 controller check-ins, 0 reassignments"
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 190.41,
+       "passed": true,
+       "result": "4/4 tests",
+       "pre": {
+        "label": "setup",
+        "end": 3.28
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 3.28,
+         "end": 189.45,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 3.28,
+         "end": 189.47,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 3.34,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 103.34,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 168.34,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 189.45,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 46.33,
+         "from": "agent1"
+        },
+        {
+         "t": 57.53,
+         "from": "agent2"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 3.3
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 186.2,
+         "detail": "3 check rounds; includes 5 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.0
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/go_chi_task_26_f1_f2_s3_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/dspy_task/8394/f3_f4",
-     "label": "Dynamic reassignment"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "huggingface_datasets_task#6252",
+   "label": "Datasets 6252",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
+      {
+       "id": "native",
+       "round": 0,
+       "elapsed": 122.2,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 122.2,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 122.2,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 0,
+       "elapsed": 95.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 95.9,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 95.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 95.9,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 95.9,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 118.1,
+       "passed": true,
+       "result": "88/88 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.93
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.93,
+         "end": 88.82,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.93,
+         "end": 118.05,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 83.14,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.9
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 116.1,
+         "detail": "agents finished at 89 s and 118 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/huggingface_datasets_task/6252/f4_f6",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 124.13,
+       "passed": true,
+       "result": "88/88 tests",
+       "pre": {
+        "label": "setup",
+        "end": 9.17
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 9.17,
+         "end": 122.58,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 9.17,
+         "end": 122.73,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 9.27,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 77.27,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 122.58,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 9.2
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 113.4,
+         "detail": "2 check rounds; includes 4 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.5
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/huggingface_datasets_task_6252_f4_f6_s0_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
     },
     {
-     "id": "dn_v3",
-     "round": 3,
-     "elapsed": 438.18,
-     "passed": true,
-     "result": "24/24 tests",
-     "pre": {
-      "label": "setup",
-      "end": 12.78
-     },
-     "lanes": [
+     "index": 2,
+     "methods": [
       {
-       "label": "Coder",
-       "start": 12.78,
-       "end": 436.47,
-       "kind": "work"
+       "id": "native",
+       "round": 1,
+       "elapsed": 65.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 65.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 65.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Tester",
-       "start": 12.78,
-       "end": 436.51,
-       "kind": "check"
+       "id": "independent",
+       "round": 1,
+       "elapsed": 127.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 127.8,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 127.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 127.8,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 127.8,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 353.14,
+       "passed": true,
+       "result": "88/88 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.48
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.48,
+         "end": 258.86,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.48,
+         "end": 353.07,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 126.52,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 228.21,
+         "lane": "mid",
+         "label": ""
+        },
+        {
+         "t": 330.75,
+         "lane": "mid",
+         "label": "reassign"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.5
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 350.6,
+         "detail": "agents finished at 259 s and 353 s; 3 controller check-ins, 1 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/huggingface_datasets_task/6252/f4_f6",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 164.03,
+       "passed": true,
+       "result": "88/88 tests",
+       "pre": {
+        "label": "setup",
+        "end": 11.02
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 11.02,
+         "end": 162.72,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 11.02,
+         "end": 162.73,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 11.71,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 105.71,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 128.71,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 162.72,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 50.13,
+         "from": "agent1"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 11.0
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 151.7,
+         "detail": "3 check rounds; includes 5 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/huggingface_datasets_task_6252_f4_f6_s1_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "stops": [
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
       {
-       "t": 12.86,
-       "lane": 1,
-       "label": "checks"
+       "id": "native",
+       "round": 2,
+       "elapsed": 55.2,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 55.2,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 55.2,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "t": 177.86,
-       "lane": 1,
-       "label": ""
+       "id": "independent",
+       "round": 2,
+       "elapsed": 328.1,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 328.1,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 328.1,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 328.1,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 328.1,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
       },
       {
-       "t": 193.86,
-       "lane": 1,
-       "label": ""
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 123.4,
+       "passed": true,
+       "result": "88/88 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.66
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.66,
+         "end": 95.9,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.66,
+         "end": 123.35,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 42.64,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.7
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 121.7,
+         "detail": "agents finished at 96 s and 123 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/huggingface_datasets_task/6252/f4_f6",
+       "label": "Dynamic reassignment"
       },
       {
-       "t": 213.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 233.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 301.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 325.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 343.86,
-       "lane": 1,
-       "label": ""
-      },
-      {
-       "t": 436.47,
-       "lane": 0,
-       "label": "submit"
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 130.13,
+       "passed": true,
+       "result": "88/88 tests",
+       "pre": {
+        "label": "setup",
+        "end": 10.37
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 10.37,
+         "end": 126.86,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 10.37,
+         "end": 126.88,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 10.6,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 72.6,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 126.86,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 10.4
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 116.5,
+         "detail": "2 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 3.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/huggingface_datasets_task_6252_f4_f6_s3_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "messages": [
+     ]
+    }
+   ]
+  },
+  {
+   "key": "openai_tiktoken_task#0",
+   "label": "tiktoken 0",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
       {
-       "t": 243.54,
-       "from": "agent2"
-      }
-     ],
-     "phases": [
-      {
-       "label": "Setup",
-       "seconds": 12.8
+       "id": "native",
+       "round": 0,
+       "elapsed": 194.8,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 194.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 194.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
       },
       {
-       "label": "Code, with live checks",
-       "seconds": 423.7,
-       "detail": "8 check rounds"
+       "id": "independent",
+       "round": 0,
+       "elapsed": 211.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 211.8,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 211.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 211.8,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 211.8,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
       },
       {
-       "label": "Freeze submission",
-       "seconds": 1.7
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 210.87,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.43
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.43,
+         "end": 210.79,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.43,
+         "end": 180.68,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 44.43,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 145.28,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.4
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 208.4,
+         "detail": "agents finished at 211 s and 181 s; 2 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/openai_tiktoken_task/0/f6_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 232.13,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.42
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.42,
+         "end": 230.86,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.42,
+         "end": 230.87,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.42,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 90.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 106.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 125.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 158.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 175.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 201.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 218.39,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 230.86,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 98.15,
+         "from": "agent2"
+        },
+        {
+         "t": 101.6,
+         "from": "agent1"
+        },
+        {
+         "t": 103.94,
+         "from": "agent1"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.4
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 225.4,
+         "detail": "8 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/openai_tiktoken_task_0_f6_f8_s0_v41_dn3",
+       "label": "Coder + live tester"
       }
-     ],
-     "source": "results/cooper_v41_driver_navigator_v3_round3/trials/dspy_task_8394_f3_f4_s3_v41_dn3",
-     "label": "Coder + live tester"
+     ]
+    },
+    {
+     "index": 2,
+     "methods": [
+      {
+       "id": "native",
+       "round": 1,
+       "elapsed": 112.1,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 112.1,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 112.1,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 1,
+       "elapsed": 82.3,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 82.3,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 82.3,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 82.3,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 82.3,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 172.88,
+       "passed": false,
+       "result": "failed",
+       "pre": {
+        "label": "plan",
+        "end": 1.51
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.51,
+         "end": 146.71,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.51,
+         "end": 172.84,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 103.12,
+         "lane": "mid",
+         "label": "reassign"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.5
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 171.3,
+         "detail": "agents finished at 147 s and 173 s; 1 controller check-ins, 1 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/openai_tiktoken_task/0/f6_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 163.55,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.3
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.3,
+         "end": 162.28,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.3,
+         "end": 162.29,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 6.14,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 85.14,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 110.14,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 162.28,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.3
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 157.0,
+         "detail": "3 check rounds; includes 5 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/openai_tiktoken_task_0_f6_f8_s1_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
+      {
+       "id": "native",
+       "round": 2,
+       "elapsed": 110.7,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 110.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 110.7,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 2,
+       "elapsed": 221.7,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 221.7,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 221.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 221.7,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 221.7,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 126.23,
+       "passed": false,
+       "result": "1/2 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.04
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.04,
+         "end": 99.5,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.04,
+         "end": 126.1,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 103.44,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.0
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 124.1,
+         "detail": "agents finished at 100 s and 126 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/openai_tiktoken_task/0/f6_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 138.93,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.7
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.7,
+         "end": 137.67,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.7,
+         "end": 137.68,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.7,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 105.64,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 137.67,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.7
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 132.0,
+         "detail": "2 check rounds; includes 5 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/openai_tiktoken_task_0_f6_f8_s3_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pallets_click_task#2800",
+   "label": "Click 2800",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
+      {
+       "id": "native",
+       "round": 0,
+       "elapsed": 322.3,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 322.3,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 322.3,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 0,
+       "elapsed": 136.6,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 136.6,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 136.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 136.6,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 136.6,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 144.68,
+       "passed": true,
+       "result": "140/140 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.33
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.33,
+         "end": 144.42,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.33,
+         "end": 98.12,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 43.18,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.3
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 142.1,
+         "detail": "agents finished at 144 s and 98 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pallets_click_task/2800/f1_f7",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 179.95,
+       "passed": true,
+       "result": "140/140 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.61
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.61,
+         "end": 178.2,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.61,
+         "end": 178.23,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.61,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 145.48,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 163.48,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 178.2,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 23.05,
+         "from": "agent2"
+        },
+        {
+         "t": 153.34,
+         "from": "agent2"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.6
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 172.6,
+         "detail": "3 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.7
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pallets_click_task_2800_f1_f7_s0_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "methods": [
+      {
+       "id": "native",
+       "round": 1,
+       "elapsed": 369.9,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 369.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 369.9,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 1,
+       "elapsed": 153.3,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 153.3,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 153.3,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 153.3,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 153.3,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 264.96,
+       "passed": true,
+       "result": "140/140 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.09
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.09,
+         "end": 264.49,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.09,
+         "end": 167.04,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 83.09,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 206.54,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.1
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 262.4,
+         "detail": "agents finished at 264 s and 167 s; 2 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pallets_click_task/2800/f1_f7",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 233.27,
+       "passed": true,
+       "result": "140/140 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.59
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.59,
+         "end": 231.96,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.59,
+         "end": 231.97,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.98,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 201.98,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 219.98,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 231.96,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.6
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 226.4,
+         "detail": "3 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.3
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pallets_click_task_2800_f1_f7_s1_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
+      {
+       "id": "native",
+       "round": 2,
+       "elapsed": 207.2,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 207.2,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 207.2,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 2,
+       "elapsed": 166.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 166.9,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 166.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 166.9,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 166.9,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 188.35,
+       "passed": false,
+       "result": "136/140 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.13
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.13,
+         "end": 188.28,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.13,
+         "end": 150.65,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 63.33,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 164.8,
+         "lane": "mid",
+         "label": "reassign"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.1
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 186.1,
+         "detail": "agents finished at 188 s and 151 s; 2 controller check-ins, 1 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pallets_click_task/2800/f1_f7",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 436.21,
+       "passed": true,
+       "result": "140/140 tests",
+       "pre": {
+        "label": "setup",
+        "end": 6.01
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 6.01,
+         "end": 434.84,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 6.01,
+         "end": 434.86,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 22.98,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 350.98,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 392.98,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 434.84,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 6.0
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 428.8,
+         "detail": "3 check rounds; includes 62 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.4
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/pallets_click_task_2800_f1_f7_s3_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pallets_jinja_task#1559",
+   "label": "Jinja 1559",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
+      {
+       "id": "native",
+       "round": 0,
+       "elapsed": 118.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 118.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 118.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 0,
+       "elapsed": 175.4,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 175.4,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 175.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 175.4,
+         "lane": "mid",
+         "label": "clean merge"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 175.4,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "clean merge when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 467.22,
+       "passed": false,
+       "result": "failed",
+       "pre": {
+        "label": "plan",
+        "end": 1.89
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.89,
+         "end": 467.11,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.89,
+         "end": 337.28,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 122.83,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 223.79,
+         "lane": "mid",
+         "label": ""
+        },
+        {
+         "t": 444.78,
+         "lane": "mid",
+         "label": ""
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.9
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 465.2,
+         "detail": "agents finished at 467 s and 337 s; 3 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pallets_jinja_task/1559/f4_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 218.3,
+       "passed": false,
+       "result": "108/116 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.75
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.75,
+         "end": 216.76,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.75,
+         "end": 216.89,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.76,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 153.76,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 216.76,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.8
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 211.0,
+         "detail": "2 check rounds; includes 5 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.5
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pallets_jinja_task_1559_f4_f8_s0_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "methods": [
+      {
+       "id": "native",
+       "round": 1,
+       "elapsed": 556.7,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 556.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 556.7,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 1,
+       "elapsed": 203.6,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 203.6,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 203.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 203.6,
+         "lane": "mid",
+         "label": "clean merge"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 203.6,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "clean merge when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 182.8,
+       "passed": true,
+       "result": "116/116 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.26
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.26,
+         "end": 182.63,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.26,
+         "end": 145.89,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 96.87,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.3
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 180.4,
+         "detail": "agents finished at 183 s and 146 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pallets_jinja_task/1559/f4_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 243.32,
+       "passed": true,
+       "result": "116/116 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.8
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.8,
+         "end": 242.08,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.8,
+         "end": 242.09,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 5.8,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 105.79,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 212.79,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 242.08,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.8
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 236.3,
+         "detail": "3 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.2
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pallets_jinja_task_1559_f4_f8_s1_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
+      {
+       "id": "native",
+       "round": 2,
+       "elapsed": 200.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 200.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 200.9,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 2,
+       "elapsed": 534.7,
+       "passed": false,
+       "result": "1/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 534.7,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 534.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 534.7,
+         "lane": "mid",
+         "label": "clean merge"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 534.7,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "clean merge when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 245.98,
+       "passed": false,
+       "result": "108/116 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.52
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.52,
+         "end": 204.34,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.52,
+         "end": 245.69,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 63.62,
+         "lane": "mid",
+         "label": "controller"
+        },
+        {
+         "t": 165.22,
+         "lane": "mid",
+         "label": "reassign"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.5
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 243.2,
+         "detail": "agents finished at 204 s and 246 s; 2 controller check-ins, 1 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pallets_jinja_task/1559/f4_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 226.54,
+       "passed": true,
+       "result": "116/116 tests",
+       "pre": {
+        "label": "setup",
+        "end": 6.04
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 6.04,
+         "end": 224.79,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 6.04,
+         "end": 224.8,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 6.04,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 106.84,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 161.84,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 178.84,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 224.79,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 132.15,
+         "from": "agent2"
+        },
+        {
+         "t": 162.17,
+         "from": "agent1"
+        },
+        {
+         "t": 168.78,
+         "from": "agent2"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 6.0
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 218.7,
+         "detail": "4 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.8
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/pallets_jinja_task_1559_f4_f8_s3_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pallets_jinja_task#1621",
+   "label": "Jinja 1621",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
+      {
+       "id": "native",
+       "round": 0,
+       "elapsed": 88.6,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 88.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 88.6,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 0,
+       "elapsed": 140.8,
+       "passed": false,
+       "result": "1/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 140.8,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 140.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 140.8,
+         "lane": "mid",
+         "label": "clean merge"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 140.8,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "clean merge when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 179.27,
+       "passed": false,
+       "result": "94/95 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.19
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.19,
+         "end": 153.92,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.19,
+         "end": 179.18,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 83.1,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.2
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 177.0,
+         "detail": "agents finished at 154 s and 179 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pallets_jinja_task/1621/f4_f5",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 69.15,
+       "passed": false,
+       "result": "94/95 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.67
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.67,
+         "end": 67.58,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.67,
+         "end": 67.88,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 6.27,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 44.27,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 61.27,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 67.58,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.7
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 61.9,
+         "detail": "3 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.6
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pallets_jinja_task_1621_f4_f5_s0_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "methods": [
+      {
+       "id": "native",
+       "round": 1,
+       "elapsed": 73.4,
+       "passed": false,
+       "result": "1/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 73.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 73.4,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 1,
+       "elapsed": 109.2,
+       "passed": false,
+       "result": "1/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 109.2,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 109.2,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 109.2,
+         "lane": "mid",
+         "label": "clean merge"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 109.2,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "clean merge when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 123.86,
+       "passed": true,
+       "result": "95/95 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.95
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.95,
+         "end": 111.26,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.95,
+         "end": 123.79,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.9
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 121.8,
+         "detail": "agents finished at 111 s and 124 s; 0 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pallets_jinja_task/1621/f4_f5",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 155.37,
+       "passed": false,
+       "result": "94/95 tests",
+       "pre": {
+        "label": "setup",
+        "end": 5.88
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 5.88,
+         "end": 153.81,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 5.88,
+         "end": 153.97,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 10.22,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 78.22,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 153.81,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 5.9
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 147.9,
+         "detail": "2 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.6
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pallets_jinja_task_1621_f4_f5_s1_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
+      {
+       "id": "native",
+       "round": 2,
+       "elapsed": 85.1,
+       "passed": false,
+       "result": "1/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 85.1,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 85.1,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 2,
+       "elapsed": 186.7,
+       "passed": true,
+       "result": "2/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 186.7,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 186.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 186.7,
+         "lane": "mid",
+         "label": "clean merge"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 186.7,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "clean merge when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 175.15,
+       "passed": false,
+       "result": "failed",
+       "pre": {
+        "label": "plan",
+        "end": 2.0
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.0,
+         "end": 175.07,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.0,
+         "end": 166.49,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 82.97,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.0
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 173.1,
+         "detail": "agents finished at 175 s and 166 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pallets_jinja_task/1621/f4_f5",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 271.5,
+       "passed": false,
+       "result": "93/95 tests",
+       "pre": {
+        "label": "setup",
+        "end": 6.24
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 6.24,
+         "end": 270.05,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 6.24,
+         "end": 270.07,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 14.85,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 246.85,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 270.05,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 6.2
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 263.8,
+         "detail": "2 check rounds; includes 79 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.5
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/pallets_jinja_task_1621_f4_f5_s3_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pillow_task#290",
+   "label": "Pillow 290",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
+      {
+       "id": "native",
+       "round": 0,
+       "elapsed": 183.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 183.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 183.9,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 0,
+       "elapsed": 184.7,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 184.7,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 184.7,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 184.7,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 184.7,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 87.72,
+       "passed": false,
+       "result": "16/17 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.16
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.16,
+         "end": 81.06,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.16,
+         "end": 87.49,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 23.0,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.2
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 85.3,
+         "detail": "agents finished at 81 s and 87 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pillow_task/290/f4_f5",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 150.31,
+       "passed": false,
+       "result": "16/17 tests",
+       "pre": {
+        "label": "setup",
+        "end": 10.42
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 10.42,
+         "end": 146.92,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 10.42,
+         "end": 148.62,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 11.07,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 119.07,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 147.07,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 146.92,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 130.7,
+         "from": "agent2"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 10.4
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 136.5,
+         "detail": "3 check rounds; includes 38 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 3.4
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pillow_task_290_f4_f5_s0_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "methods": [
+      {
+       "id": "native",
+       "round": 1,
+       "elapsed": 60.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 60.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 60.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 1,
+       "elapsed": 181.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 181.9,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 181.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 181.9,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 181.9,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 152.19,
+       "passed": false,
+       "result": "16/17 tests",
+       "pre": {
+        "label": "plan",
+        "end": 2.01
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 2.01,
+         "end": 134.02,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 2.01,
+         "end": 151.37,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 143.38,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 2.0
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 149.4,
+         "detail": "agents finished at 134 s and 151 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pillow_task/290/f4_f5",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 198.89,
+       "passed": false,
+       "result": "16/17 tests",
+       "pre": {
+        "label": "setup",
+        "end": 9.38
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 9.38,
+         "end": 197.17,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 9.38,
+         "end": 197.19,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 9.53,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 151.53,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 197.17,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 9.4
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 187.8,
+         "detail": "2 check rounds; includes 9 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.7
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/pillow_task_290_f4_f5_s1_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
+      {
+       "id": "native",
+       "round": 2,
+       "elapsed": 166.6,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 166.6,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 166.6,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 2,
+       "elapsed": 220.4,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 220.4,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 220.4,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 220.4,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 220.4,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 111.72,
+       "passed": false,
+       "result": "failed",
+       "pre": {
+        "label": "plan",
+        "end": 3.01
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 3.01,
+         "end": 46.61,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 3.01,
+         "end": 110.89,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 3.0
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 107.9,
+         "detail": "agents finished at 47 s and 111 s; 0 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pillow_task/290/f4_f5",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 108.08,
+       "passed": false,
+       "result": "16/17 tests",
+       "pre": {
+        "label": "setup",
+        "end": 9.67
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 9.67,
+         "end": 104.95,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 9.67,
+         "end": 106.44,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 10.44,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 80.44,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 97.44,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 104.95,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [
+        {
+         "t": 91.32,
+         "from": "agent2"
+        },
+        {
+         "t": 98.1,
+         "from": "agent1"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 9.7
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 95.3,
+         "detail": "3 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 3.1
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/pillow_task_290_f4_f5_s3_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "typst_task#6554",
+   "label": "Typst 6554",
+   "rounds": [
+    {
+     "index": 1,
+     "methods": [
+      {
+       "id": "native",
+       "round": 0,
+       "elapsed": 350.2,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 350.2,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 350.2,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 0,
+       "elapsed": 363.3,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 363.3,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 363.3,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 363.3,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 363.3,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 0,
+       "elapsed": 130.01,
+       "passed": false,
+       "result": "1/2 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.39
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.39,
+         "end": 129.97,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.39,
+         "end": 129.05,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 62.24,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.4
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 128.6,
+         "detail": "agents finished at 130 s and 129 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/typst_task/6554/f7_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 0,
+       "elapsed": 587.17,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "setup",
+        "end": 11.07
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 11.07,
+         "end": 585.62,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 11.07,
+         "end": 585.66,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 11.76,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 264.76,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 585.62,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 11.1
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 574.6,
+         "detail": "2 check rounds; includes 23 s the coder lost to Google API \"high demand\" retries"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.5
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/typst_task_6554_f7_f8_s0_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "methods": [
+      {
+       "id": "native",
+       "round": 1,
+       "elapsed": 537.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 537.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 537.9,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 1,
+       "elapsed": 329.9,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r2)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 329.9,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 329.9,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 329.9,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 329.9,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 1,
+       "elapsed": 219.25,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.32
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.32,
+         "end": 193.14,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.32,
+         "end": 219.21,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 82.47,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.3
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 217.9,
+         "detail": "agents finished at 193 s and 219 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/typst_task/6554/f7_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 1,
+       "elapsed": 665.93,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "setup",
+        "end": 9.65
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 9.65,
+         "end": 664.5,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 9.65,
+         "end": 664.53,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 10.31,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 237.31,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 256.31,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 556.61,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 573.61,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 592.61,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 661.61,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 664.5,
+         "lane": 0,
+         "label": "submit"
+        },
+        {
+         "t": 414.17,
+         "lane": "mid",
+         "label": "resumed"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 9.7
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 654.8,
+         "detail": "5 check rounds; excludes a 151 s pause for a prepaid-credit top-up; the attempt resumed at 414 s"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.4
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3/trials/typst_task_6554_f7_f8_s1_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "methods": [
+      {
+       "id": "native",
+       "round": 2,
+       "elapsed": 250.8,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-solo-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent",
+         "start": 0,
+         "end": 250.8,
+         "kind": "work"
+        }
+       ],
+       "stops": [],
+       "phases": [
+        {
+         "label": "Build and test",
+         "seconds": 250.8,
+         "detail": "only the total time was recorded"
+        }
+       ],
+       "label": "Single agent"
+      },
+      {
+       "id": "independent",
+       "round": 2,
+       "elapsed": 460.0,
+       "passed": false,
+       "result": "0/2 features",
+       "pre": null,
+       "messages": [],
+       "source": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv (base-indep-1126-r3)",
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 0,
+         "end": 460.0,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 0,
+         "end": 460.0,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 460.0,
+         "lane": "mid",
+         "label": "merge conflict"
+        }
+       ],
+       "phases": [
+        {
+         "label": "Build separately",
+         "seconds": 460.0,
+         "detail": "only the pair's total time was recorded"
+        },
+        {
+         "label": "Merge",
+         "seconds": null,
+         "detail": "merge conflict when graded, off the clock"
+        }
+       ],
+       "label": "Two agents, no communication"
+      },
+      {
+       "id": "dynamic",
+       "round": 2,
+       "elapsed": 468.28,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "plan",
+        "end": 1.5
+       },
+       "lanes": [
+        {
+         "label": "Agent 1",
+         "start": 1.5,
+         "end": 468.17,
+         "kind": "work"
+        },
+        {
+         "label": "Agent 2",
+         "start": 1.5,
+         "end": 57.39,
+         "kind": "work"
+        }
+       ],
+       "stops": [
+        {
+         "t": 42.29,
+         "lane": "mid",
+         "label": "controller"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Plan",
+         "seconds": 1.5
+        },
+        {
+         "label": "Build in parallel",
+         "seconds": 466.7,
+         "detail": "agents finished at 468 s and 57 s; 1 controller check-ins, 0 reassignments"
+        }
+       ],
+       "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/typst_task/6554/f7_f8",
+       "label": "Dynamic reassignment"
+      },
+      {
+       "id": "dn_v3",
+       "round": 3,
+       "elapsed": 400.16,
+       "passed": true,
+       "result": "2/2 tests",
+       "pre": {
+        "label": "setup",
+        "end": 9.96
+       },
+       "lanes": [
+        {
+         "label": "Coder",
+         "start": 9.96,
+         "end": 398.72,
+         "kind": "work"
+        },
+        {
+         "label": "Tester",
+         "start": 9.96,
+         "end": 398.73,
+         "kind": "check"
+        }
+       ],
+       "stops": [
+        {
+         "t": 10.51,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 154.51,
+         "lane": 1,
+         "label": ""
+        },
+        {
+         "t": 398.72,
+         "lane": 0,
+         "label": "submit"
+        }
+       ],
+       "messages": [],
+       "phases": [
+        {
+         "label": "Setup",
+         "seconds": 10.0
+        },
+        {
+         "label": "Code, with live checks",
+         "seconds": 388.8,
+         "detail": "2 check rounds"
+        },
+        {
+         "label": "Freeze submission",
+         "seconds": 1.4
+        }
+       ],
+       "source": "results/cooper_v41_driver_navigator_v3_round3/trials/typst_task_6554_f7_f8_s3_v41_dn3",
+       "label": "Coder + live tester"
+      }
+     ]
     }
    ]
   }
@@ -627,7 +5856,7 @@
   "Round N is each method's N-th plotted round: rounds 0, 1 and 2 for the historical methods; 0, 1 and 3 for coder + live tester.",
   "Single agent and two agents without communication recorded only one total time per task, so they show one phase.",
   "Dynamic reassignment adds back the measured time to create its starting plan (its runs loaded cached plans); agent finish times come from its final code snapshots.",
-  "Coder + live tester clocks start at workflow entry and include workspace setup; check-round markers are bursts of tester activity in the recorded events.",
+  "Coder + live tester clocks start at workflow entry and include workspace setup and any Google API retry waits (noted per run); one resumed attempt is joined on active time without its pause.",
   "Clock boundaries differ across these historical and current runs, so small differences are not meaningful."
  ]
 }
