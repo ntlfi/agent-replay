@@ -1374,6 +1374,8 @@
    "results/cooper_v41_driver_navigator_v3_round3/summary.json"
   ],
   "waits": "results/method_review/provider_503_waits/analysis.json",
-  "plot": "results/cooper_model_pipeline_tradeoffs/points.csv"
+  "plot": "results/cooper_model_pipeline_tradeoffs/points.csv",
+  "plotImage": "results/cooper_model_pipeline_tradeoffs/plots/joint_pass_vs_completion.png",
+  "plotImageSha256": "707004dc6efcb2e17619d598b0c0af19a23db1a3ac350ca456a614fb6c62973b"
  }
 }

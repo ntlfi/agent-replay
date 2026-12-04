@@ -39,7 +39,11 @@
     </section>
 
     <section class="stats-section" id="tradeoff" aria-labelledby="tradeoff-title">
-      <div class="section-title"><span class="section-num">02</span><h2 id="tradeoff-title">Pass rate and <em>time</em></h2><p>One dot per ten-task round. Each panel highlights one method; the others stay in gray for reference. Higher and further left is better.</p></div>
+      <div class="section-title"><span class="section-num">02</span><h2 id="tradeoff-title">Pass rate and <em>time</em></h2><p>One dot per ten-task round, with a line through the origin for each method. Higher and further left is better; a steeper line means more passes for the time spent.</p></div>
+      <figure class="plot-figure stats-plot">
+        <img src="./assets/joint_pass_vs_completion.png" width="2280" height="1634" loading="lazy" alt="Results plot: joint pass rate against mean completion time per task, one dot per ten-task round. Coder + live tester 70, 80 and 80 percent at 230 to 262 seconds; single agent 50 to 60 percent at 151 to 220 seconds; dynamic assignment 30 to 70 percent at 206 to 247 seconds; two agents without communication 10 percent at 200 to 315 seconds.">
+      </figure>
+      <h3 class="sub-title">One panel per method</h3>
       <div class="multiples" id="multiples"></div>
     </section>
 

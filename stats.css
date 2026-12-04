@@ -157,3 +157,7 @@
 .stats-page .multiple { padding: 18px 18px 10px; }
 @media (max-width: 640px) { .stats-page .cons-row, .stats-page .cons-axis { grid-template-columns: 1fr; } .stats-page .multiples { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .stats-page .solved-row { grid-template-columns: 1fr 76px; } }
+
+/* 02 · Results plot image */
+.stats-plot { margin-bottom: 30px; }
+.stats-page .sub-title { margin: 0 0 14px; font-size: 20px; font-weight: 600; color: var(--ink); }
