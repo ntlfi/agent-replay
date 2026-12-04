@@ -1,0 +1,1379 @@
+{
+ "schemaVersion": 1,
+ "methods": [
+  {
+   "id": "dn_v3",
+   "label": "Coder + live tester",
+   "color": "#257de0"
+  },
+  {
+   "id": "dynamic",
+   "label": "Dynamic reassignment",
+   "color": "#f47230"
+  },
+  {
+   "id": "native",
+   "label": "Single agent",
+   "color": "#00b894"
+  },
+  {
+   "id": "independent",
+   "label": "Two agents, no communication",
+   "color": "#f2a600"
+  }
+ ],
+ "tasks": [
+  "Outlines 1655",
+  "DSPy 8394",
+  "chi 26",
+  "Datasets 6252",
+  "tiktoken 0",
+  "Click 2800",
+  "Jinja 1559",
+  "Jinja 1621",
+  "Pillow 290",
+  "Typst 6554"
+ ],
+ "summary": [
+  {
+   "method": "dn_v3",
+   "rounds": [
+    0,
+    1,
+    3
+   ],
+   "attempts": 30,
+   "passes": 23,
+   "meanSeconds": 249.3,
+   "meanCost": 0.1438,
+   "meanCalls": 58.1,
+   "roundPoints": [
+    {
+     "round": 0,
+     "passes": 7,
+     "seconds": 229.87
+    },
+    {
+     "round": 1,
+     "passes": 8,
+     "seconds": 256.01
+    },
+    {
+     "round": 3,
+     "passes": 8,
+     "seconds": 261.95
+    }
+   ]
+  },
+  {
+   "method": "dynamic",
+   "rounds": [
+    0,
+    1,
+    2
+   ],
+   "attempts": 30,
+   "passes": 16,
+   "meanSeconds": 231.2,
+   "meanCost": 0.1465,
+   "meanCalls": 90.4,
+   "roundPoints": [
+    {
+     "round": 0,
+     "passes": 6,
+     "seconds": 240.44
+    },
+    {
+     "round": 1,
+     "passes": 7,
+     "seconds": 247.39
+    },
+    {
+     "round": 2,
+     "passes": 3,
+     "seconds": 205.65
+    }
+   ]
+  },
+  {
+   "method": "native",
+   "rounds": [
+    0,
+    1,
+    2
+   ],
+   "attempts": 30,
+   "passes": 16,
+   "meanSeconds": 195.2,
+   "meanCost": 0.0932,
+   "meanCalls": 41.3,
+   "roundPoints": [
+    {
+     "round": 0,
+     "passes": 6,
+     "seconds": 214.98
+    },
+    {
+     "round": 1,
+     "passes": 5,
+     "seconds": 219.77
+    },
+    {
+     "round": 2,
+     "passes": 5,
+     "seconds": 150.89
+    }
+   ]
+  },
+  {
+   "method": "independent",
+   "rounds": [
+    0,
+    1,
+    2
+   ],
+   "attempts": 30,
+   "passes": 3,
+   "meanSeconds": 242.4,
+   "meanCost": 0.153,
+   "meanCalls": 81.5,
+   "roundPoints": [
+    {
+     "round": 0,
+     "passes": 1,
+     "seconds": 200.23
+    },
+    {
+     "round": 1,
+     "passes": 1,
+     "seconds": 211.53
+    },
+    {
+     "round": 2,
+     "passes": 1,
+     "seconds": 315.47
+    }
+   ]
+  }
+ ],
+ "attempts": [
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 77.4,
+   "cost": 0.0347,
+   "calls": 22,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 472.8,
+   "cost": 0.1998,
+   "calls": 78,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 218.8,
+   "cost": 0.0634,
+   "calls": 34,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 122.2,
+   "cost": 0.0303,
+   "calls": 20,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 194.8,
+   "cost": 0.0493,
+   "calls": 28,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 322.3,
+   "cost": 0.1398,
+   "calls": 55,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 118.8,
+   "cost": 0.1294,
+   "calls": 43,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Jinja 1621",
+   "passed": true,
+   "seconds": 88.6,
+   "cost": 0.0902,
+   "calls": 35,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 183.9,
+   "cost": 0.1057,
+   "calls": 38,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 0,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 350.2,
+   "cost": 0.1226,
+   "calls": 76,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 33.6,
+   "cost": 0.0283,
+   "calls": 19,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "DSPy 8394",
+   "passed": true,
+   "seconds": 210.0,
+   "cost": 0.0972,
+   "calls": 35,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 177.5,
+   "cost": 0.1099,
+   "calls": 47,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Datasets 6252",
+   "passed": false,
+   "seconds": 65.8,
+   "cost": 0.0505,
+   "calls": 28,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 112.1,
+   "cost": 0.0514,
+   "calls": 26,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 369.9,
+   "cost": 0.1484,
+   "calls": 61,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 556.7,
+   "cost": 0.2275,
+   "calls": 82,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 73.4,
+   "cost": 0.0733,
+   "calls": 26,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 60.8,
+   "cost": 0.0678,
+   "calls": 23,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 1,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 537.9,
+   "cost": 0.0845,
+   "calls": 47,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 119.9,
+   "cost": 0.0399,
+   "calls": 24,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 111.6,
+   "cost": 0.0807,
+   "calls": 28,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 200.9,
+   "cost": 0.0836,
+   "calls": 36,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 55.2,
+   "cost": 0.0498,
+   "calls": 23,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 110.7,
+   "cost": 0.0587,
+   "calls": 28,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 207.2,
+   "cost": 0.1215,
+   "calls": 52,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 200.9,
+   "cost": 0.1949,
+   "calls": 100,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 85.1,
+   "cost": 0.0808,
+   "calls": 32,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 166.6,
+   "cost": 0.0717,
+   "calls": 36,
+   "merge": null
+  },
+  {
+   "method": "native",
+   "round": 2,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 250.8,
+   "cost": 0.1097,
+   "calls": 56,
+   "merge": null
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Outlines 1655",
+   "passed": false,
+   "seconds": 263.6,
+   "cost": 0.1295,
+   "calls": 55,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 235.9,
+   "cost": 0.1618,
+   "calls": 71,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "chi 26",
+   "passed": false,
+   "seconds": 194.3,
+   "cost": 0.175,
+   "calls": 102,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Datasets 6252",
+   "passed": false,
+   "seconds": 95.9,
+   "cost": 0.0635,
+   "calls": 42,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "tiktoken 0",
+   "passed": false,
+   "seconds": 211.8,
+   "cost": 0.155,
+   "calls": 74,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Click 2800",
+   "passed": false,
+   "seconds": 136.6,
+   "cost": 0.1545,
+   "calls": 82,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Jinja 1559",
+   "passed": true,
+   "seconds": 175.4,
+   "cost": 0.1931,
+   "calls": 97,
+   "merge": "clean"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 140.8,
+   "cost": 0.1215,
+   "calls": 68,
+   "merge": "clean"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 184.7,
+   "cost": 0.1655,
+   "calls": 94,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 0,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 363.3,
+   "cost": 0.1938,
+   "calls": 120,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Outlines 1655",
+   "passed": false,
+   "seconds": 120.4,
+   "cost": 0.0758,
+   "calls": 49,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 320.4,
+   "cost": 0.1938,
+   "calls": 85,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "chi 26",
+   "passed": false,
+   "seconds": 486.5,
+   "cost": 0.2178,
+   "calls": 98,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Datasets 6252",
+   "passed": false,
+   "seconds": 127.8,
+   "cost": 0.0843,
+   "calls": 51,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "tiktoken 0",
+   "passed": false,
+   "seconds": 82.3,
+   "cost": 0.0962,
+   "calls": 68,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Click 2800",
+   "passed": false,
+   "seconds": 153.3,
+   "cost": 0.1749,
+   "calls": 98,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Jinja 1559",
+   "passed": true,
+   "seconds": 203.6,
+   "cost": 0.2037,
+   "calls": 84,
+   "merge": "clean"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 109.2,
+   "cost": 0.1126,
+   "calls": 61,
+   "merge": "clean"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 181.9,
+   "cost": 0.1548,
+   "calls": 87,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 1,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 329.9,
+   "cost": 0.2273,
+   "calls": 119,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Outlines 1655",
+   "passed": false,
+   "seconds": 138.7,
+   "cost": 0.0674,
+   "calls": 40,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 447.4,
+   "cost": 0.1506,
+   "calls": 63,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "chi 26",
+   "passed": false,
+   "seconds": 450.1,
+   "cost": 0.1689,
+   "calls": 94,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Datasets 6252",
+   "passed": false,
+   "seconds": 328.1,
+   "cost": 0.0863,
+   "calls": 71,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "tiktoken 0",
+   "passed": false,
+   "seconds": 221.7,
+   "cost": 0.1337,
+   "calls": 77,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Click 2800",
+   "passed": false,
+   "seconds": 166.9,
+   "cost": 0.1382,
+   "calls": 85,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 534.7,
+   "cost": 0.3295,
+   "calls": 145,
+   "merge": "clean"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Jinja 1621",
+   "passed": true,
+   "seconds": 186.7,
+   "cost": 0.0949,
+   "calls": 62,
+   "merge": "clean"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 220.4,
+   "cost": 0.1313,
+   "calls": 67,
+   "merge": "conflicts"
+  },
+  {
+   "method": "independent",
+   "round": 2,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 460.0,
+   "cost": 0.2335,
+   "calls": 135,
+   "merge": "conflicts"
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 250.54,
+   "cost": 0.06541,
+   "calls": 39
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 146.19,
+   "cost": 0.07429,
+   "calls": 57
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 100.24,
+   "cost": 0.06477,
+   "calls": 55
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "DSPy 8394",
+   "passed": true,
+   "seconds": 654.96,
+   "cost": 0.20389,
+   "calls": 71
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 392.19,
+   "cost": 0.11304,
+   "calls": 81
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "DSPy 8394",
+   "passed": false,
+   "seconds": 320.0,
+   "cost": 0.1315,
+   "calls": 87
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 161.06,
+   "cost": 0.16331,
+   "calls": 99
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 466.4,
+   "cost": 0.23678,
+   "calls": 154
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "chi 26",
+   "passed": false,
+   "seconds": 197.11,
+   "cost": 0.20464,
+   "calls": 106
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 118.1,
+   "cost": 0.06797,
+   "calls": 54
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 353.14,
+   "cost": 0.13404,
+   "calls": 112
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 123.4,
+   "cost": 0.06783,
+   "calls": 52
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 210.87,
+   "cost": 0.16616,
+   "calls": 133
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "tiktoken 0",
+   "passed": false,
+   "seconds": 172.88,
+   "cost": 0.07831,
+   "calls": 68
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "tiktoken 0",
+   "passed": false,
+   "seconds": 126.23,
+   "cost": 0.12213,
+   "calls": 116
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 144.68,
+   "cost": 0.18002,
+   "calls": 108
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 264.96,
+   "cost": 0.12336,
+   "calls": 102
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Click 2800",
+   "passed": false,
+   "seconds": 188.35,
+   "cost": 0.22972,
+   "calls": 126
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 467.22,
+   "cost": 0.37033,
+   "calls": 145
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Jinja 1559",
+   "passed": true,
+   "seconds": 182.8,
+   "cost": 0.20854,
+   "calls": 66
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 245.98,
+   "cost": 0.38641,
+   "calls": 170
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 179.27,
+   "cost": 0.14464,
+   "calls": 81
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Jinja 1621",
+   "passed": true,
+   "seconds": 123.86,
+   "cost": 0.14541,
+   "calls": 63
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 175.15,
+   "cost": 0.15238,
+   "calls": 110
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 87.72,
+   "cost": 0.10289,
+   "calls": 85
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 152.19,
+   "cost": 0.06496,
+   "calls": 59
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 111.72,
+   "cost": 0.06718,
+   "calls": 61
+  },
+  {
+   "method": "dynamic",
+   "round": 0,
+   "task": "Typst 6554",
+   "passed": false,
+   "seconds": 130.01,
+   "cost": 0.13216,
+   "calls": 96
+  },
+  {
+   "method": "dynamic",
+   "round": 1,
+   "task": "Typst 6554",
+   "passed": true,
+   "seconds": 219.25,
+   "cost": 0.05661,
+   "calls": 60
+  },
+  {
+   "method": "dynamic",
+   "round": 2,
+   "task": "Typst 6554",
+   "passed": true,
+   "seconds": 468.28,
+   "cost": 0.13651,
+   "calls": 96
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 211.02,
+   "cost": 0.15325,
+   "calls": 63,
+   "recordedSeconds": 180.10902658314444,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Jinja 1559",
+   "passed": false,
+   "seconds": 244.45,
+   "cost": 0.18312,
+   "calls": 77,
+   "recordedSeconds": 218.44745808304287,
+   "google503Seconds": 4.900118112564087
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 100.19,
+   "cost": 0.07769,
+   "calls": 34,
+   "recordedSeconds": 69.28826595796272,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 263.21,
+   "cost": 0.213,
+   "calls": 79,
+   "recordedSeconds": 232.30676183407195,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 237.79,
+   "cost": 0.17385,
+   "calls": 88,
+   "recordedSeconds": 206.88148416602053,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 142.97,
+   "cost": 0.12859,
+   "calls": 53,
+   "recordedSeconds": 150.4649532090407,
+   "google503Seconds": 38.40225911140442
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 147.98,
+   "cost": 0.05714,
+   "calls": 27,
+   "recordedSeconds": 128.00953375012614,
+   "google503Seconds": 10.93527626991272
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "DSPy 8394",
+   "passed": true,
+   "seconds": 204.35,
+   "cost": 0.15836,
+   "calls": 62,
+   "recordedSeconds": 177.9877830829937,
+   "google503Seconds": 4.542377233505249
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 150.99,
+   "cost": 0.09837,
+   "calls": 42,
+   "recordedSeconds": 124.3871375839226,
+   "google503Seconds": 4.30782675743103
+  },
+  {
+   "method": "dn_v3",
+   "round": 0,
+   "task": "Typst 6554",
+   "passed": true,
+   "seconds": 595.74,
+   "cost": 0.24168,
+   "calls": 108,
+   "recordedSeconds": 587.4881081250496,
+   "google503Seconds": 22.65223717689514
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 265.65,
+   "cost": 0.27553,
+   "calls": 94,
+   "recordedSeconds": 233.5703927918803,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Jinja 1559",
+   "passed": true,
+   "seconds": 275.54,
+   "cost": 0.21912,
+   "calls": 65,
+   "recordedSeconds": 243.4605512500275,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 187.61,
+   "cost": 0.10371,
+   "calls": 44,
+   "recordedSeconds": 155.53853100002743,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 190.86,
+   "cost": 0.10035,
+   "calls": 40,
+   "recordedSeconds": 163.71256783301942,
+   "google503Seconds": 4.925441026687622
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 191.37,
+   "cost": 0.11143,
+   "calls": 50,
+   "recordedSeconds": 159.2996537501458,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 222.18,
+   "cost": 0.14698,
+   "calls": 42,
+   "recordedSeconds": 199.03506237501279,
+   "google503Seconds": 8.931280851364136
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 152.96,
+   "cost": 0.04781,
+   "calls": 28,
+   "recordedSeconds": 120.88256016606465,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "DSPy 8394",
+   "passed": true,
+   "seconds": 183.94,
+   "cost": 0.13156,
+   "calls": 46,
+   "recordedSeconds": 151.86965679191053,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 191.46,
+   "cost": 0.09439,
+   "calls": 50,
+   "recordedSeconds": 164.46663920790888,
+   "google503Seconds": 5.083086013793945
+  },
+  {
+   "method": "dn_v3",
+   "round": 1,
+   "task": "Typst 6554",
+   "passed": true,
+   "seconds": 698.49,
+   "cost": 0.28664,
+   "calls": 120,
+   "recordedSeconds": 666.4111101960298,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Click 2800",
+   "passed": true,
+   "seconds": 407.43,
+   "cost": 0.19576,
+   "calls": 73,
+   "recordedSeconds": 436.4283933751285,
+   "google503Seconds": 62.46375608444214
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Jinja 1559",
+   "passed": true,
+   "seconds": 260.19,
+   "cost": 0.20896,
+   "calls": 67,
+   "recordedSeconds": 226.72713549993932,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Jinja 1621",
+   "passed": false,
+   "seconds": 226.44,
+   "cost": 0.13743,
+   "calls": 57,
+   "recordedSeconds": 271.6659814591985,
+   "google503Seconds": 78.68781805038452
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "tiktoken 0",
+   "passed": true,
+   "seconds": 167.8,
+   "cost": 0.07517,
+   "calls": 30,
+   "recordedSeconds": 139.2370170839131,
+   "google503Seconds": 4.9010539054870605
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "chi 26",
+   "passed": true,
+   "seconds": 218.76,
+   "cost": 0.14251,
+   "calls": 72,
+   "recordedSeconds": 190.5502530420199,
+   "google503Seconds": 5.249827861785889
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Pillow 290",
+   "passed": false,
+   "seconds": 141.75,
+   "cost": 0.09918,
+   "calls": 43,
+   "recordedSeconds": 108.28667645901442,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Outlines 1655",
+   "passed": true,
+   "seconds": 127.66,
+   "cost": 0.04094,
+   "calls": 25,
+   "recordedSeconds": 94.19626783300191,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "DSPy 8394",
+   "passed": true,
+   "seconds": 471.79,
+   "cost": 0.22726,
+   "calls": 77,
+   "recordedSeconds": 438.3233328338247,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Datasets 6252",
+   "passed": true,
+   "seconds": 163.92,
+   "cost": 0.0646,
+   "calls": 30,
+   "recordedSeconds": 130.46076887496747,
+   "google503Seconds": 0.0
+  },
+  {
+   "method": "dn_v3",
+   "round": 3,
+   "task": "Typst 6554",
+   "passed": true,
+   "seconds": 433.78,
+   "cost": 0.11845,
+   "calls": 56,
+   "recordedSeconds": 400.31741216708906,
+   "google503Seconds": 0.0
+  }
+ ],
+ "measurement": [
+  "Each attempt is one CooperBench task in one plotted round; a joint pass means both features passed the official tests.",
+  "Single agent and two agents without communication are historical runs (three rounds); time is the recorded run duration and model calls are agent steps.",
+  "Dynamic reassignment is historical (three rounds). Its runs loaded plans made by earlier planner runs; the measured time and cost to create each plan are added back. Model calls include the planner and controller.",
+  "Coder + live tester shows rounds 0, 1 and 3; round 2 ran during heavy Google API errors and is left off at the user's request. Times exclude operator pauses and the coder's Google \"high demand\" retry waits, and include each round's share of image download and startup.",
+  "Costs are recorded model charges. Clock boundaries differ between historical and current runs, so small time differences are not meaningful.",
+  "These ten tasks were studied repeatedly during method development; they are not an unseen test set."
+ ],
+ "sources": {
+  "baselines": "results/method_review/cooperbench_baselines_lastweek/source/results/per_run.csv",
+  "dynamic": "results/method_review/approach2_planning_inclusive/reconstruction.json",
+  "coderTester": [
+   "results/cooper_v41_driver_navigator_v3/summary.json",
+   "results/cooper_v41_driver_navigator_v3_round3/summary.json"
+  ],
+  "waits": "results/method_review/provider_503_waits/analysis.json",
+  "plot": "results/cooper_model_pipeline_tradeoffs/points.csv"
+ }
+}

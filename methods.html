@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./methods.css">
   <script>document.documentElement.classList.add('js');</script>
   <script type="module" src="./methods.js"></script>
+  <script type="module" src="./race.js"></script>
 </head>
 <body class="methods-page">
   <a class="skip-link" href="#method-list">Skip to methods</a>
@@ -20,7 +21,7 @@
     <div class="hero-glow" aria-hidden="true"><span></span><span></span></div>
     <header class="site-header">
       <a class="brand" href="./index.html" aria-label="Agent Replay home"><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><rect class="bot-body" x="4" y="7" width="32" height="27" rx="9"/><g class="bot-eyes"><rect x="14" y="17" width="4" height="7" rx="2"/><rect x="22" y="17" width="4" height="7" rx="2"/></g><path class="bot-antenna" d="M20 7V3"/></svg><span>agent<span class="brand-light">replay</span></span></a>
-      <nav aria-label="Main navigation"><a href="./index.html">Replay</a><a href="./index.html#methods-plot">Results</a><a class="nav-active" href="./methods.html" aria-current="page">Methods</a></nav>
+      <nav aria-label="Main navigation"><a href="./index.html">Replay</a><a class="nav-active" href="./methods.html" aria-current="page">Methods</a><a href="./stats.html">Statistics</a></nav>
     </header>
     <section class="hero-intro" aria-labelledby="methods-title">
       <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="method-eyebrow">ON THE RESULTS PLOT</span></p>
@@ -50,6 +51,31 @@
         <ul class="inputs-key" id="inputs-key" aria-label="Input labels"></ul>
       </div>
       <div class="method-list" id="method-list" aria-live="polite"></div>
+    </section>
+    <section class="race-section" id="race" aria-labelledby="race-title">
+      <div class="section-title"><span class="section-num">03</span><h2 id="race-title">Phase <em>race</em></h2><p>All four methods on DSPy task 8394, started at the same moment. Each line shows when a phase begins and how long it takes. Pick a round to replay it.</p></div>
+      <div class="race" id="race-chart">
+        <div class="race-top"><span class="race-clock mono" id="race-clock">0:00</span><div class="race-controls"><div class="race-rounds" id="race-rounds" role="group" aria-label="Round"></div><button class="ghost-button" id="race-replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>Replay race</button></div></div>
+        <div class="race-axis" aria-hidden="true"><span></span><div id="race-ticks"></div></div>
+        <div class="race-rows" id="race-rows"></div>
+        <ul class="race-key" aria-label="Legend">
+          <li><i class="rk-setup" aria-hidden="true"></i>setup or planning</li>
+          <li><i class="rk-line" aria-hidden="true"></i>building</li>
+          <li><i class="rk-check" aria-hidden="true"></i>checking</li>
+          <li><i class="rk-wait" aria-hidden="true"></i>done, waiting</li>
+          <li><i class="rk-ctrl" aria-hidden="true"></i>controller watching</li>
+          <li><i class="rk-msg" aria-hidden="true"></i>message</li>
+          <li><i class="rk-stop" aria-hidden="true"></i>phase change</li>
+        </ul>
+      </div>
+      <div class="phase-panel">
+        <h3 class="phase-title">Time in each phase</h3>
+        <div class="phase-scroll"><table class="results-table phase-table">
+          <caption class="sr-only">Phases and their durations for the selected round</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Phases</th><th scope="col">Total</th><th scope="col">Result</th></tr></thead>
+          <tbody id="phase-body"></tbody>
+        </table></div>
+      </div>
     </section>
   </main>
 

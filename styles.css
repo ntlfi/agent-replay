@@ -670,3 +670,31 @@ html.js .travel-section.is-in .tile { animation: tile-in .5s cubic-bezier(.2, .8
 @media (max-width: 900px) { .plot-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .plot-summary { grid-template-columns: 1fr; } .plot-figure { padding: 8px; border-radius: 14px; } }
 .result-cards:has(> .result-card:only-child) { grid-template-columns: minmax(0, 560px); }
+
+/* ---------- Methods page: phase race ---------- */
+.race-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
+.race-rounds { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--paper); }
+.round-button { border: 0; background: transparent; border-radius: 999px; padding: 7px 14px; font: 500 13px var(--sans); color: var(--ink-2); cursor: pointer; }
+.round-button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.round-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.race-lane-label { position: absolute; transform: translateY(-165%); margin-left: 26px; font: 500 11px var(--sans); color: var(--muted); white-space: nowrap; pointer-events: none; }
+.race-lane-label.below { transform: translateY(65%); }
+.rl-ctrl { stroke: var(--c); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
+.rk-setup { width: 22px; height: 4px; border-radius: 2px; background: var(--ph-setup); }
+.rk-ctrl { width: 22px; height: 0; border-top: 2px dotted var(--ph-setup); }
+.phase-panel { margin-top: 26px; }
+.phase-scroll { overflow-x: auto; }
+.phase-table { min-width: 560px; }
+.phase-title { margin: 0 0 10px; font-size: 18px; font-weight: 600; color: var(--ink); }
+.phase-table th small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.phase-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 1px; }
+#race .race { --flag-room: 176px; }
+.phase-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.phase-steps li { display: grid; grid-template-columns: 22px auto 1fr; column-gap: 8px; align-items: baseline; }
+.phase-steps b { font-weight: 600; color: var(--ink); }
+.phase-steps .mono { color: var(--ink-2); }
+.phase-steps small { grid-column: 2 / -1; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.phase-step { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.nowrap { white-space: nowrap; }
+.cell-sub { display: block; font-size: 12px; color: var(--muted); }
+@media (max-width: 720px) { .race-lane-label { display: none; } #race .race { --flag-room: 92px; } #race .race-flag small { display: none; } }

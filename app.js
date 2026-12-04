@@ -819,8 +819,7 @@ async function loadReplay() {
     });
     TILES.push({ id: 'tests', dir: 'tests/', name: 'public tests', features: [] });
     $('#source-records').innerHTML = data.runs.map((run) => `<p><strong>${escapeHTML(run.label)} · ${run.calls} API requests</strong><br>${escapeHTML(run.source.trial)}<br>Official grading: ${Math.round(run.gradingSeconds)} s, outside the replay clock.</p>`).join('');
-    buildResults();
-    buildPlot();
+    if ($('#result-cards')) buildResults();
     setupReveal();
     selectRun('team', { keepTime: false });
     $('#workspace').setAttribute('aria-busy', 'false');

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1720">
+  <meta name="description" content="Pass rate, completion time, model calls and cost for the four methods on ten CooperBench tasks, overall and task by task.">
+  <title>Agent Replay · Statistics</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./cases.css">
+  <link rel="stylesheet" href="./stats.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="./stats.js"></script>
+</head>
+<body class="stats-page">
+  <a class="skip-link" href="#overview">Skip to statistics</a>
+
+  <div class="hero hero-compact">
+    <div class="hero-glow" aria-hidden="true"><span></span><span></span></div>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Agent Replay home"><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><rect class="bot-body" x="4" y="7" width="32" height="27" rx="9"/><g class="bot-eyes"><rect x="14" y="17" width="4" height="7" rx="2"/><rect x="22" y="17" width="4" height="7" rx="2"/></g><path class="bot-antenna" d="M20 7V3"/></svg><span>agent<span class="brand-light">replay</span></span></a>
+      <nav aria-label="Main navigation"><a href="./index.html">Replay</a><a href="./methods.html">Methods</a><a class="nav-active" href="./stats.html" aria-current="page">Statistics</a></nav>
+    </header>
+    <section class="hero-intro" aria-labelledby="stats-title">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>TEN COOPERBENCH TASKS</p>
+      <h1 id="stats-title"><em>Statistics</em></h1>
+      <p class="hero-copy">Pass rate, completion time, model calls and cost for the four methods, overall and task by task.</p>
+    </section>
+  </div>
+
+  <main>
+    <section class="stats-section" id="overview" aria-labelledby="overview-title">
+      <div class="section-title"><span class="section-num">01</span><h2 id="overview-title"><em>Overview</em></h2><p>Every attempt counts, including failures. A joint pass means both features passed the official tests.</p></div>
+      <div class="kpi-table-wrap"><table class="kpi-table" id="kpi-table"><caption class="sr-only">Per-method totals and averages per task</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Joint passes</th><th scope="col">Time per task</th><th scope="col">Model calls per task</th><th scope="col">Cost per task</th></tr></thead>
+        <tbody id="kpi-body"><tr><td colspan="5" class="loading-copy">Loading…</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="stats-section" id="tradeoff" aria-labelledby="tradeoff-title">
+      <div class="section-title"><span class="section-num">02</span><h2 id="tradeoff-title">Pass rate and <em>time</em></h2><p>One dot per ten-task round. Each panel highlights one method; the others stay in gray for reference. Higher and further left is better.</p></div>
+      <div class="multiples" id="multiples"></div>
+    </section>
+
+    <section class="stats-section" id="by-task" aria-labelledby="task-title">
+      <div class="section-title"><span class="section-num">03</span><h2 id="task-title">By <em>task</em></h2><p>Each cell is one method on one task, across its plotted rounds. Darker means more.</p></div>
+      <div class="metric-switch" id="metric-switch" role="group" aria-label="Metric"></div>
+      <div class="heatmap-wrap"><div class="heatmap" id="heatmap" role="table" aria-label="Per-task results"></div></div>
+      <p class="heat-scale" id="heat-scale" aria-hidden="true"></p>
+    </section>
+
+    <section class="stats-section" id="data" aria-labelledby="data-title">
+      <div class="section-title"><span class="section-num">04</span><h2 id="data-title"><em>Data</em></h2><p>Every attempt behind the charts above.</p></div>
+      <details class="table-view" id="attempts-view">
+        <summary>All attempts</summary>
+        <div class="attempts-wrap"><table class="results-table attempts-table"><caption class="sr-only">One row per attempt</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Round</th><th scope="col">Task</th><th scope="col">Joint pass</th><th scope="col">Time</th><th scope="col">Model calls</th><th scope="col">Cost</th></tr></thead>
+          <tbody id="attempts-body"></tbody>
+        </table></div>
+      </details>
+      <h3 class="measure-title">How these numbers are measured</h3>
+      <ul class="measure-list" id="measure-list"></ul>
+    </section>
+  </main>
+
+  <div class="chart-tooltip stats-tooltip" id="stats-tooltip" role="status" hidden></div>
+  <footer><a class="brand footer-brand" href="./index.html">agent<span class="brand-light">replay</span></a><p>Keep the counterexamples in view.</p><span>COOPERBENCH · TEN TASKS · GEMINI 3.5 FLASH-LITE</span></footer>
+</body>
+</html>
