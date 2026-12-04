@@ -72,7 +72,95 @@ function buildMultiples() {
   });
 }
 
-/* ---------- 03 · By task: heatmap with a metric switch ---------- */
+
+/* Shared: show the tooltip for any element carrying data-tip (pointer and keyboard). */
+function wireTips(selector) {
+  $$(selector).forEach((el) => {
+    const show = (event) => { const r = el.getBoundingClientRect(); showTip(el.dataset.tip, event?.clientX ?? r.right, event?.clientY ?? r.top); };
+    el.addEventListener('pointerenter', show);
+    el.addEventListener('pointermove', show);
+    el.addEventListener('pointerleave', hideTip);
+    el.addEventListener('focus', () => show());
+    el.addEventListener('blur', hideTip);
+  });
+}
+const median = (xs) => { const v = [...xs].sort((a, b) => a - b); const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+
+/* ---------- 03 · Every attempt: strip plot of time per attempt, pass vs fail ---------- */
+function buildStrip() {
+  const W = 960, rowH = 70, top = 10, labelW = 200, right = 24, axisH = 40;
+  const H = top + DATA.methods.length * rowH + axisH;
+  const xMax = Math.ceil(Math.max(...DATA.attempts.map((a) => a.seconds)) / 100) * 100;
+  const x = (v) => labelW + (v / xMax) * (W - labelW - right);
+  const rounds = (id) => [...new Set(DATA.attempts.filter((a) => a.method === id).map((a) => a.round))].sort((a, b) => a - b);
+  let svg = '';
+  for (let t = 0; t <= xMax; t += 100) {
+    svg += `<line class="sg" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + DATA.methods.length * rowH}"/><text class="sa" x="${x(t)}" y="${top + DATA.methods.length * rowH + 18}" text-anchor="middle">${t}</text>`;
+  }
+  svg += `<text class="st" x="${(labelW + W - right) / 2}" y="${H - 4}" text-anchor="middle">seconds per task</text>`;
+  DATA.methods.forEach((m, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const rows = DATA.attempts.filter((a) => a.method === m.id);
+    const rs = rounds(m.id);
+    const med = median(rows.map((a) => a.seconds));
+    svg += `<line class="sr" x1="${labelW}" x2="${W - right}" y1="${cy}" y2="${cy}"/>`;
+    svg += `<text class="sl" x="0" y="${cy - 4}">${escapeHTML(m.label)}</text><text class="ss" x="0" y="${cy + 14}">median ${Math.round(med)} s · ${rows.filter((a) => a.passed).length}/${rows.length} passed</text>`;
+    svg += `<line class="smed" x1="${x(med)}" x2="${x(med)}" y1="${cy - 22}" y2="${cy + 22}"/>`;
+    rows.forEach((a) => {
+      const dy = (rs.indexOf(a.round) - (rs.length - 1) / 2) * 11;
+      const tip = `<strong>${escapeHTML(m.label)}</strong> · ${escapeHTML(a.task)}, round ${a.round}<br>${a.passed ? '✓ joint pass' : '✕ failed'} · ${fmt.seconds(a.seconds)} · ${fmt.calls(a.calls)} calls · ${fmt.cost(a.cost)}`;
+      svg += `<g class="sp" tabindex="0" data-tip="${escapeHTML(tip)}"><circle class="hit" cx="${x(a.seconds)}" cy="${cy + dy}" r="9"/><circle class="${a.passed ? 'pass' : 'fail'}" cx="${x(a.seconds)}" cy="${cy + dy}" r="5" style="--c:${m.color}"/></g>`;
+    });
+  });
+  $('#strip-chart').innerHTML = `<svg class="strip-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Time of every attempt by method, passes filled and failures hollow">${svg}</svg>`;
+  wireTips('#strip-chart .sp');
+}
+
+/* ---------- 04 · Consistency: tasks solved in every round, some rounds, none ---------- */
+function buildConsistency() {
+  const CATS = [
+    { id: 'all', label: 'solved in every round', color: '#34516a', ink: '#fff' },
+    { id: 'some', label: 'solved in some rounds', color: '#7d95a8', ink: 'var(--ink)' },
+    { id: 'none', label: 'never solved', color: '#a3b5c3', ink: 'var(--ink)' },
+  ];
+  $('#cons-key').innerHTML = CATS.map((c) => `<li><i style="background:${c.color}" aria-hidden="true"></i>${c.label}</li>`).join('');
+  $('#cons-chart').innerHTML = DATA.methods.map((m) => {
+    const byTask = DATA.tasks.map((task) => {
+      const rows = DATA.attempts.filter((a) => a.method === m.id && a.task === task);
+      const passes = rows.filter((a) => a.passed).length;
+      return { task, cat: passes === rows.length ? 'all' : passes === 0 ? 'none' : 'some', passes, n: rows.length };
+    });
+    const segs = CATS.map((c) => {
+      const tasks = byTask.filter((t) => t.cat === c.id);
+      if (!tasks.length) return '';
+      const tip = `<strong>${escapeHTML(m.label)}</strong> · ${c.label}<br>${tasks.map((t) => `${escapeHTML(t.task)} (${t.passes}/${t.n})`).join(', ')}`;
+      return `<span class="cons-seg" tabindex="0" style="flex:${tasks.length};background:${c.color};color:${c.ink}" data-tip="${escapeHTML(tip)}"><b>${tasks.length}</b></span>`;
+    }).join('');
+    const counts = CATS.map((c) => `${byTask.filter((t) => t.cat === c.id).length} ${c.label}`).join(', ');
+    return `<div class="cons-row"><span class="cons-name"><i class="swatch" style="background:${m.color}" aria-hidden="true"></i>${escapeHTML(m.label)}</span><span class="cons-bar" role="img" aria-label="${escapeHTML(m.label)}: ${counts}">${segs}</span></div>`;
+  }).join('') + `<div class="cons-axis" aria-hidden="true"><span></span><span class="cons-ticks">${Array.from({ length: 11 }, (_, i) => `<i style="left:${i * 10}%">${i}</i>`).join('')}</span></div>`;
+  wireTips('#cons-chart .cons-seg');
+}
+
+/* ---------- 05 · Per solved task: total cost and time divided by joint passes ---------- */
+function buildPerSolved() {
+  const stats = DATA.methods.map((m) => {
+    const rows = DATA.attempts.filter((a) => a.method === m.id);
+    const passes = rows.filter((a) => a.passed).length;
+    const cost = rows.reduce((a, r) => a + r.cost, 0), secs = rows.reduce((a, r) => a + r.seconds, 0);
+    return { m, passes, attempts: rows.length, cost, secs, costPer: cost / passes, secsPer: secs / passes };
+  });
+  const panel = (title, key, text, note) => {
+    const max = Math.max(...stats.map((s) => s[key]));
+    return `<figure class="solved-card"><figcaption>${title}</figcaption>${stats.map((s) => `<div class="solved-row" tabindex="0" data-tip="${escapeHTML(`<strong>${s.m.label}</strong><br>${note(s)}`)}"><span class="solved-name">${escapeHTML(s.m.label)}</span><span class="solved-track"><i style="width:${(s[key] / max * 100).toFixed(1)}%;background:${s.m.color}"></i></span><b class="mono">${text(s[key])}</b></div>`).join('')}</figure>`;
+  };
+  $('#solved-grid').innerHTML =
+    panel('Cost per solved task', 'costPer', (v) => `$${v.toFixed(2)}`, (s) => `${fmt.cost(s.cost)} total over ${s.attempts} attempts ÷ ${s.passes} joint passes`)
+    + panel('Time per solved task', 'secsPer', (v) => `${Math.round(v)} s`, (s) => `${Math.round(s.secs)} s total over ${s.attempts} attempts ÷ ${s.passes} joint passes`);
+  wireTips('#solved-grid .solved-row');
+}
+
+/* ---------- 06 · By task: heatmap with a metric switch ---------- */
 const METRICS = [
   { id: 'passes', label: 'Joint passes', value: (rows) => rows.filter((r) => r.passed).length, text: (v, rows) => `${v}/${rows.length}`, scale: () => [0, 3], legend: (lo, hi) => `${lo} to ${hi} of 3 rounds passed` },
   { id: 'seconds', label: 'Time per task', value: (rows) => mean(rows.map((r) => r.seconds)), text: (v) => fmt.seconds(v), legend: (lo, hi) => `${fmt.seconds(lo)} to ${fmt.seconds(hi)}` },
@@ -108,7 +196,7 @@ function buildHeatmap() {
   });
 }
 
-/* ---------- 04 · Data ---------- */
+/* ---------- 07 · Data ---------- */
 function buildData() {
   const order = Object.fromEntries(DATA.methods.map((m, i) => [m.id, i]));
   const rows = [...DATA.attempts].sort((a, b) => order[a.method] - order[b.method] || a.round - b.round || DATA.tasks.indexOf(a.task) - DATA.tasks.indexOf(b.task));
@@ -129,6 +217,9 @@ async function init() {
   $$('#metric-switch button').forEach((b) => b.addEventListener('click', () => { metricId = b.dataset.metric; buildHeatmap(); }));
   buildOverview();
   buildMultiples();
+  buildStrip();
+  buildConsistency();
+  buildPerSolved();
   buildHeatmap();
   buildData();
   window.addEventListener('scroll', hideTip, { passive: true });

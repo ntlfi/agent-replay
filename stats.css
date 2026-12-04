@@ -65,3 +65,50 @@
 /* Tooltip */
 .stats-tooltip { position: fixed; z-index: 40; max-width: 320px; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.5; box-shadow: 0 12px 30px #0b17203d; pointer-events: none; }
 .stats-tooltip strong { font-weight: 600; }
+
+/* 03 · Every attempt (strip plot) */
+.dot-key, .cons-key { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 0 0 12px; padding: 0; font-size: 13px; color: var(--muted); }
+.dot-key li, .cons-key li { display: flex; align-items: center; gap: 8px; }
+.dk-pass, .dk-fail { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-2); }
+.dk-fail { background: var(--surface); border: 2px solid var(--ink-2); }
+.dk-median { width: 2px; height: 16px; background: var(--ink); }
+.cons-key i { width: 14px; height: 10px; border-radius: 3px; }
+.strip-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px 8px; }
+#strip-chart { min-width: 680px; }
+.strip-svg { display: block; width: 100%; height: auto; }
+.strip-svg .sg { stroke: #eef2f5; }
+.strip-svg .sr { stroke: #e3e9ee; }
+.strip-svg .sa { font: 11px var(--sans); fill: var(--faint); }
+.strip-svg .st { font: 12px var(--sans); fill: var(--muted); }
+.strip-svg .sl { font: 600 14px var(--sans); fill: var(--ink); }
+.strip-svg .ss { font: 12px var(--sans); fill: var(--muted); }
+.strip-svg .smed { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.strip-svg .pass { fill: var(--c); stroke: #fff; stroke-width: 1.5; }
+.strip-svg .fail { fill: #fff; stroke: var(--c); stroke-width: 2; }
+.strip-svg .hit { fill: transparent; }
+.strip-svg .sp { outline: none; }
+.strip-svg .sp:focus-visible circle:not(.hit) { stroke: var(--ink); stroke-width: 2.5; }
+
+/* 04 · Consistency (stacked bars of ten tasks) */
+.cons-chart { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px 22px 14px; }
+.cons-row, .cons-axis { display: grid; grid-template-columns: 230px 1fr; align-items: center; gap: 14px; }
+.cons-name { display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+.cons-bar { display: flex; gap: 2px; height: 34px; }
+.cons-seg { display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 4px; font: 600 13px var(--mono); outline: none; }
+.cons-seg:focus-visible { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.cons-ticks { position: relative; height: 16px; }
+.cons-ticks i { position: absolute; transform: translateX(-50%); font: normal 11px var(--sans); color: var(--faint); }
+@media (max-width: 640px) { .cons-row, .cons-axis { grid-template-columns: 1fr; gap: 6px; } .cons-axis > span:first-child { display: none; } }
+
+/* 05 · Per solved task */
+.solved-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.solved-card { margin: 0; display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px 20px; }
+.solved-card figcaption { font-size: 15px; font-weight: 600; color: var(--ink); }
+.solved-row { display: grid; grid-template-columns: 170px 1fr 70px; align-items: center; gap: 12px; outline: none; border-radius: 6px; }
+.solved-row:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+.solved-name { font-size: 13px; color: var(--ink-2); }
+.solved-track { height: 12px; border-radius: 0 4px 4px 0; background: #f1f4f6; overflow: hidden; }
+.solved-track i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+.solved-row b { font-size: 14px; font-weight: 600; color: var(--ink); text-align: right; }
+@media (max-width: 900px) { .solved-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .solved-row { grid-template-columns: 1fr 64px; } .solved-name { grid-column: 1 / -1; } }

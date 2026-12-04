@@ -43,15 +43,32 @@
       <div class="multiples" id="multiples"></div>
     </section>
 
+    <section class="stats-section" id="attempts" aria-labelledby="attempts-title">
+      <div class="section-title"><span class="section-num">03</span><h2 id="attempts-title">Every <em>attempt</em></h2><p>Each dot is one task in one round. Filled dots passed, hollow dots failed; the tick marks each method's median time.</p></div>
+      <ul class="dot-key" aria-label="Legend"><li><i class="dk-pass" aria-hidden="true"></i>joint pass</li><li><i class="dk-fail" aria-hidden="true"></i>failed</li><li><i class="dk-median" aria-hidden="true"></i>median time</li></ul>
+      <div class="strip-wrap"><div id="strip-chart"></div></div>
+    </section>
+
+    <section class="stats-section" id="consistency" aria-labelledby="consistency-title">
+      <div class="section-title"><span class="section-num">04</span><h2 id="consistency-title"><em>Consistency</em></h2><p>Of the ten tasks, how many each method solved in every plotted round, in some rounds, or in none.</p></div>
+      <ul class="cons-key" id="cons-key" aria-label="Legend"></ul>
+      <div class="cons-chart" id="cons-chart"></div>
+    </section>
+
+    <section class="stats-section" id="per-solved" aria-labelledby="solved-title">
+      <div class="section-title"><span class="section-num">05</span><h2 id="solved-title">Per solved <em>task</em></h2><p>Total cost and total time across all attempts, divided by the number of joint passes. Failed attempts still count toward the total.</p></div>
+      <div class="solved-grid" id="solved-grid"></div>
+    </section>
+
     <section class="stats-section" id="by-task" aria-labelledby="task-title">
-      <div class="section-title"><span class="section-num">03</span><h2 id="task-title">By <em>task</em></h2><p>Each cell is one method on one task, across its plotted rounds. Darker means more.</p></div>
+      <div class="section-title"><span class="section-num">06</span><h2 id="task-title">By <em>task</em></h2><p>Each cell is one method on one task, across its plotted rounds. Darker means more.</p></div>
       <div class="metric-switch" id="metric-switch" role="group" aria-label="Metric"></div>
       <div class="heatmap-wrap"><div class="heatmap" id="heatmap" role="table" aria-label="Per-task results"></div></div>
       <p class="heat-scale" id="heat-scale" aria-hidden="true"></p>
     </section>
 
     <section class="stats-section" id="data" aria-labelledby="data-title">
-      <div class="section-title"><span class="section-num">04</span><h2 id="data-title"><em>Data</em></h2><p>Every attempt behind the charts above.</p></div>
+      <div class="section-title"><span class="section-num">07</span><h2 id="data-title"><em>Data</em></h2><p>Every attempt behind the charts above.</p></div>
       <details class="table-view" id="attempts-view">
         <summary>All attempts</summary>
         <div class="attempts-wrap"><table class="results-table attempts-table"><caption class="sr-only">One row per attempt</caption>
