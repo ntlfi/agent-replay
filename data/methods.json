@@ -231,12 +231,12 @@
       "id": "coder-live-tester",
       "family": "team",
       "status": "canonical",
-      "statusText": "Highest pass rate · 4 rounds",
+      "statusText": "Highest pass rate · 3 rounds",
       "short": "Coder + tester",
       "name": "Coder + live tester",
       "description": "One agent writes all the code while the other keeps testing the latest version and reports failures.",
       "agents": "2 agents (coder, tester)",
-      "result": "30/40 over four rounds · 230–318 s per task",
+      "result": "23/30 over three rounds · 230–262 s per task",
       "source": "main · benchmarks/cooper_v41_driver_navigator_v3.py",
       "workflow": [
         {
