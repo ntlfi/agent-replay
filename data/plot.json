@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "methods": [
+    "Single agent",
+    "Two agents, no communication",
+    "Dynamic reassignment",
+    "Coder + live tester"
+  ],
+  "points": [
+    {
+      "method": "Single agent",
+      "id": "native",
+      "round": 0,
+      "passes": 6,
+      "tasks": 10,
+      "seconds": 214.98
+    },
+    {
+      "method": "Single agent",
+      "id": "native",
+      "round": 1,
+      "passes": 5,
+      "tasks": 10,
+      "seconds": 219.77
+    },
+    {
+      "method": "Single agent",
+      "id": "native",
+      "round": 2,
+      "passes": 5,
+      "tasks": 10,
+      "seconds": 150.89
+    },
+    {
+      "method": "Two agents, no communication",
+      "id": "independent",
+      "round": 0,
+      "passes": 1,
+      "tasks": 10,
+      "seconds": 200.23
+    },
+    {
+      "method": "Two agents, no communication",
+      "id": "independent",
+      "round": 1,
+      "passes": 1,
+      "tasks": 10,
+      "seconds": 211.53
+    },
+    {
+      "method": "Two agents, no communication",
+      "id": "independent",
+      "round": 2,
+      "passes": 1,
+      "tasks": 10,
+      "seconds": 315.47
+    },
+    {
+      "method": "Dynamic reassignment",
+      "id": "dynamic",
+      "round": 0,
+      "passes": 6,
+      "tasks": 10,
+      "seconds": 240.44
+    },
+    {
+      "method": "Dynamic reassignment",
+      "id": "dynamic",
+      "round": 1,
+      "passes": 7,
+      "tasks": 10,
+      "seconds": 247.39
+    },
+    {
+      "method": "Dynamic reassignment",
+      "id": "dynamic",
+      "round": 2,
+      "passes": 3,
+      "tasks": 10,
+      "seconds": 205.65
+    },
+    {
+      "method": "Coder + live tester",
+      "id": "dn_v3",
+      "round": 0,
+      "passes": 7,
+      "tasks": 10,
+      "seconds": 229.87
+    },
+    {
+      "method": "Coder + live tester",
+      "id": "dn_v3",
+      "round": 1,
+      "passes": 8,
+      "tasks": 10,
+      "seconds": 256.01
+    },
+    {
+      "method": "Coder + live tester",
+      "id": "dn_v3",
+      "round": 3,
+      "passes": 8,
+      "tasks": 10,
+      "seconds": 261.95
+    }
+  ],
+  "source": {
+    "points": "results/cooper_model_pipeline_tradeoffs/points.csv",
+    "image": "results/cooper_model_pipeline_tradeoffs/plots/joint_pass_vs_completion.png",
+    "imageSha256": "ae79479b1e5dd6502daa5c6c0d528060bba9a0e8079769b00c14cd5f1d8525b6"
+  },
+  "notes": [
+    "Each point is one ten-task round; joint pass means both features passed the official tests.",
+    "Coder + live tester shows rounds 0, 1 and 3; round 2 ran during heavy Google API errors and is left off at the user's request.",
+    "Coder + live tester times exclude time lost to Google API \"high demand\" retries. Baseline and dynamic rounds are historical runs with their recorded times."
+  ]
+}

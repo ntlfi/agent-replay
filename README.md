@@ -1,6 +1,6 @@
 # Agent Replay
 
-Static site: an interactive replay of recorded coding-agent runs on CooperBench (DSPy task 8394), a ten-task comparison, and a Methods page.
+Static site: an interactive replay of a recorded coder + live tester run on CooperBench (DSPy task 8394), a results plot comparing four methods on ten tasks, and a Methods page.
 
 Live at https://ntlfi.github.io/agent-replay/
 

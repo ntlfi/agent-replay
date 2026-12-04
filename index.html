@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0b1720">
-  <meta name="description" content="Watch a recorded coder build a DSPy task while a second agent tests each code change, then race them against a single agent.">
-  <title>Agent Replay · One task, three workflows</title>
+  <meta name="description" content="Watch a recorded coder build a DSPy task while a second agent tests each code change, and see how four multi-agent methods compare on ten tasks.">
+  <title>Agent Replay · Coder + live tester</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./cases.css">
@@ -20,13 +20,13 @@
     <div class="hero-glow" aria-hidden="true"><span></span><span></span></div>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Agent Replay home"><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><rect class="bot-body" x="4" y="7" width="32" height="27" rx="9"/><g class="bot-eyes"><rect x="14" y="17" width="4" height="7" rx="2"/><rect x="22" y="17" width="4" height="7" rx="2"/></g><path class="bot-antenna" d="M20 7V3"/></svg><span>agent<span class="brand-light">replay</span></span></a>
-      <nav aria-label="Main navigation"><a class="nav-active" href="#replay" aria-current="page">Replay</a><a href="#race">Race</a><a href="./cases.html">Ten tasks</a><a href="./methods.html">Methods</a></nav>
+      <nav aria-label="Main navigation"><a class="nav-active" href="#replay" aria-current="page">Replay</a><a href="#methods-plot">Results</a><a href="./methods.html">Methods</a></nav>
     </header>
 
     <section class="hero-intro" aria-labelledby="title">
       <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>RECORDED RUN · DSPY #8394 · COOPERBENCH</p>
-      <h1 id="title">Same task, <em>three ways</em> to&nbsp;finish.</h1>
-      <p class="hero-copy">A coder builds both features while a live tester re-checks every code change. Press play, then race them against one agent.</p>
+      <h1 id="title">One coder, <em>one live tester.</em></h1>
+      <p class="hero-copy">A coder builds both features while a second agent re-checks every code change. Press play to watch the recorded run.</p>
       <ul class="hero-features" aria-label="The two features">
         <li style="--c:var(--stage-a1)"><span class="feature-glyph">T</span><span><strong>Cache expiry</strong><small>10 official tests</small></span></li>
         <li style="--c:var(--stage-a1)"><span class="feature-glyph">S</span><span><strong>Cache statistics</strong><small>14 official tests</small></span></li>
@@ -38,8 +38,6 @@
         <div class="player-toolbar">
           <div class="run-tabs" role="tablist" aria-label="Choose workflow">
             <button id="tab-team" type="button" role="tab" aria-selected="true" aria-controls="workspace" data-run="team"><i class="key-dot team" aria-hidden="true"></i><span><span class="tab-long">Coder + live tester</span><span class="tab-short">Coder + tester</span></span><small>2 agents</small></button>
-            <button id="tab-solo_checked" type="button" role="tab" aria-selected="false" aria-controls="workspace" tabindex="-1" data-run="solo_checked"><i class="key-dot checked" aria-hidden="true"></i><span><span class="tab-long">Solo + checks</span><span class="tab-short">Solo + checks</span></span><small>1 agent</small></button>
-            <button id="tab-solo" type="button" role="tab" aria-selected="false" aria-controls="workspace" tabindex="-1" data-run="solo"><i class="key-dot solo" aria-hidden="true"></i><span><span class="tab-long">Ordinary solo</span><span class="tab-short">Solo</span></span><small>1 agent</small></button>
           </div>
           <span class="run-record"><span class="rec" aria-hidden="true"></span>REPLAY · GEMINI 3.5 FLASH-LITE</span>
         </div>
@@ -130,78 +128,63 @@
   </div>
 
   <main>
-    <section class="race-section" id="race" aria-labelledby="race-title" data-reveal>
-      <div class="section-title">
-        <span class="section-num">01</span>
-        <h2 id="race-title">Same clock. <em>Three finishes.</em></h2>
-        <p>Each line is one recorded run. Watch the tester check while the coder builds.</p>
-      </div>
-      <div class="race" id="race-chart">
-        <div class="race-top"><span class="race-clock mono" id="race-clock">0:00</span><button class="ghost-button" id="race-replay" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v2.8h2.8"/></svg>Replay race</button></div>
-        <div class="race-axis" aria-hidden="true"><span></span><div id="race-ticks"></div></div>
-        <div class="race-rows" id="race-rows"></div>
-        <ul class="race-key" aria-label="Legend">
-          <li><i class="rk-line" aria-hidden="true"></i>building</li>
-          <li><i class="rk-check" aria-hidden="true"></i>checking</li>
-          <li><i class="rk-wait" aria-hidden="true"></i>waiting</li>
-          <li><i class="rk-msg" aria-hidden="true"></i>message</li>
-          <li><i class="rk-stop" aria-hidden="true"></i>stage change</li>
-        </ul>
-      </div>
-    </section>
 
     <section class="results-section" id="results" aria-labelledby="results-title" data-reveal>
       <div class="section-title">
-        <span class="section-num">02</span>
-        <h2 id="results-title">Fastest here, <em>every test passed.</em></h2>
+        <span class="section-num">01</span>
+        <h2 id="results-title">How the run <em>finished.</em></h2>
       </div>
       <div class="results-hero">
         <div class="big-number" id="hero-time"></div>
         <div class="big-number subtle" id="hero-cost"></div>
-        <div class="big-number subtle" id="hero-miss"></div>
+        <div class="big-number subtle" id="hero-tests"></div>
       </div>
       <div class="result-cards" id="result-cards"></div>
       <details class="table-view">
         <summary>Table view</summary>
         <table class="results-table">
-          <caption>Official outcomes after submission (one attempt each)</caption>
+          <caption>Official outcome after submission (one attempt)</caption>
           <thead><tr><th scope="col">Workflow</th><th scope="col">Tests passed</th><th scope="col">Expiry</th><th scope="col">Statistics</th><th scope="col">Elapsed</th><th scope="col">API cost</th></tr></thead>
           <tbody id="results-body"></tbody>
         </table>
       </details>
     </section>
 
-    <section class="travel-section" aria-labelledby="travel-title" data-reveal>
+    <section class="results-section plot-section" id="methods-plot" aria-labelledby="plot-title" data-reveal>
       <div class="section-title">
-        <span class="section-num">03</span>
-        <h2 id="travel-title">Does it <em>travel?</em></h2>
-        <p>An earlier two-agent design, where each agent built one feature and the harness merged them, on ten tasks with one attempt each. A win needs both runs to pass.</p>
+        <span class="section-num">02</span>
+        <h2 id="plot-title">Four methods, <em>ten tasks.</em></h2>
+        <p>Each dot is one round of all ten CooperBench tasks. Higher and further left is better.</p>
       </div>
-      <div class="scoreboards" id="scoreboards"><p class="loading-copy">Loading the ten tasks…</p></div>
-      <div class="travel-foot">
-        <ul class="tile-key" aria-label="Tile legend">
-          <li><i class="tile-swatch win" aria-hidden="true"></i>split team faster</li>
-          <li><i class="tile-swatch loss" aria-hidden="true"></i>split team slower</li>
-          <li><i class="tile-swatch none" aria-hidden="true"></i>not comparable</li>
-        </ul>
-        <a class="arrow-link" href="./cases.html">Explore all ten tasks <span aria-hidden="true">→</span></a>
-      </div>
+      <figure class="plot-figure">
+        <img src="./assets/joint_pass_vs_completion.png" width="2280" height="1634" loading="lazy" alt="Scatter plot of joint pass rate against mean completion time per task, one dot per ten-task round. Exact values are in the table view below.">
+      </figure>
+      <ul class="plot-summary" id="plot-summary" aria-label="Summary by method"></ul>
+      <details class="table-view">
+        <summary>Table view</summary>
+        <table class="results-table">
+          <caption>Each round: joint passes out of ten tasks and mean completion time per task</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Round</th><th scope="col">Joint passes</th><th scope="col">Mean time per task</th></tr></thead>
+          <tbody id="plot-body"></tbody>
+        </table>
+      </details>
+      <div class="travel-foot"><span></span><a class="arrow-link" href="./methods.html">How each method works <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section class="fine-print" aria-label="Limits of this comparison" data-reveal>
       <ul>
-        <li>One attempt per workflow</li>
-        <li>Task picked after seeing results</li>
+        <li>One recorded run shown</li>
+        <li>Ten development tasks</li>
         <li>Grading is not on the clock</li>
-        <li>Runs recorded on different days</li>
+        <li>Coder + live tester times exclude API retry waits</li>
       </ul>
       <span class="fine-actions"><a class="outline-button" href="./methods.html">Methods</a><button class="outline-button" id="method-open" type="button">Measurement &amp; sources</button></span>
     </section>
   </main>
 
-  <footer><a class="brand footer-brand" href="#top">agent<span class="brand-light">replay</span></a><p>Keep the counterexamples in view.</p><span>RECORDED NOV 27 – DEC 4, 2026 · COFFEE &amp; CONVEXITY</span></footer>
+  <footer><a class="brand footer-brand" href="#top">agent<span class="brand-light">replay</span></a><p>Keep the counterexamples in view.</p><span>RECORDED DEC 4, 2026 · COFFEE &amp; CONVEXITY</span></footer>
 
-  <dialog id="evidence-dialog" aria-labelledby="evidence-title"><div class="dialog-top"><span class="section-kicker">METHOD &amp; SOURCES</span><button class="icon-button" id="evidence-close" type="button" aria-label="Close">×</button></div><h2 id="evidence-title">Built from the recorded work.</h2><p>This replay summarizes saved tool actions and workflow timing events for DSPy task 8394, features 3 and 4. It does not run agents or make model API calls.</p><dl class="evidence-definitions"><dt>What the clock measures</dt><dd>Entry into the workflow through the frozen final submission. API/network waits, shell tools, the tester's check rounds and, for solo + checks, public verification are included. Prior image acquisition and official grading are excluded. The two solo runs loaded a cached task outline whose planning time is not on their clocks; coder + live tester has fixed roles and makes no plan.</dd><dt>What the animation means</dt><dd>Agent indicators and the activity lanes follow recorded generation and tool intervals. Step summaries, file highlights and message bubbles use completed tool actions from the trace; a file lights up when a recorded action lists it. They summarize behavior; they do not expose private reasoning or show intermediate hidden-test grades.</dd><dt>What the Messages tab shows</dt><dd>Every message the coder and tester sent each other, copied verbatim from their recorded <code>send_message</code> tool calls and placed at the recorded tool time. In this run the coder sent one message and the tester sent none: its first two check rounds failed only because the coder had not written TTL yet, which the tester is told not to report, and later rounds passed. Each agent's own reasoning and prompts are not shown. The race lines use the recorded step and submission times.</dd><dt>What 24/24 means</dt><dd>Both official feature suites passed: 10 expiry tests and 14 statistics tests. Test squares show counts; their order does not identify which test failed.</dd><dt>What the comparison can establish</dt><dd>A task-specific observation. The DSPy task was chosen after inspecting earlier results. The coder + live tester run shown is its first recorded DSPy attempt (round 0); its DSPy runs in the three plotted rounds all passed, in 152, 178 and 438 s. One stochastic attempt per workflow, recorded on different days (Nov 27, Nov 28 and Dec 4, UTC). Same model and 160-request ceiling. Across its three plotted ten-task rounds, coder + live tester passed 23 of 30 attempts; see the Methods page. In the earlier ten-task comparison of the split-feature team, the ordinary single agent finished faster on all five tasks both solved without interruption.</dd></dl><div id="source-records" class="source-records"></div><a class="download-link" href="./data/replay.json" download="dspy-workflow-replay.json">Download the replay data</a></dialog>
+  <dialog id="evidence-dialog" aria-labelledby="evidence-title"><div class="dialog-top"><span class="section-kicker">METHOD &amp; SOURCES</span><button class="icon-button" id="evidence-close" type="button" aria-label="Close">×</button></div><h2 id="evidence-title">Built from the recorded work.</h2><p>This replay summarizes saved tool actions and workflow timing events for DSPy task 8394, features 3 and 4. It does not run agents or make model API calls.</p><dl class="evidence-definitions"><dt>What the clock measures</dt><dd>Entry into the workflow through the frozen final submission. API/network waits, shell tools, messages and the tester's check rounds are included. Image preparation and official grading are excluded. The roles are fixed by the method, so no plan is made.</dd><dt>What the animation means</dt><dd>Agent indicators and the activity lanes follow recorded generation and tool intervals. Step summaries and file highlights use completed tool actions from the trace; a file lights up when a recorded action lists it. They summarize behavior; they do not expose private reasoning or show intermediate hidden-test grades.</dd><dt>What the Messages tab shows</dt><dd>Every message the coder and tester sent each other, copied verbatim from their recorded <code>send_message</code> tool calls and placed at the recorded tool time. In this run the coder sent one message and the tester sent none: its first two check rounds failed only because the coder had not written TTL yet, which the tester is told not to report, and later rounds passed. Each agent's own reasoning and prompts are not shown.</dd><dt>What 24/24 means</dt><dd>Both official feature suites passed: 10 expiry tests and 14 statistics tests.</dd><dt>What the plot shows</dt><dd>Joint pass rate against mean completion time for the four methods, one dot per ten-task round. Coder + live tester shows rounds 0, 1 and 3; round 2 ran during heavy Google API errors and is left off at the user's request. Its times exclude time lost to Google API "high demand" retries. The single-agent, no-communication and dynamic-reassignment rounds are historical runs with their recorded times; the dynamic runs started from plans made in earlier planner runs, with that planning time added back. These are ten development tasks, studied repeatedly, not an unseen test set.</dd><dt>What this run can establish</dt><dd>A task-specific observation. The DSPy task was chosen after inspecting earlier results. The run shown is coder + live tester's first recorded DSPy attempt (round 0); its DSPy runs in the three plotted rounds all passed, in 152, 178 and 438 s.</dd></dl><div id="source-records" class="source-records"></div><a class="download-link" href="./data/replay.json" download="dspy-workflow-replay.json">Download the replay data</a></dialog>
   <div id="announcer" class="sr-only" aria-live="polite"></div>
 </body>
 </html>

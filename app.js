@@ -512,18 +512,33 @@ function buildResults() {
       </dl>
     </article>`;
   }).join('');
-  const team = runs.find((r) => r.id === 'team'), checked = runs.find((r) => r.id === 'solo_checked'), solo = runs.find((r) => r.id === 'solo');
-  const faster = Math.round((1 - team.elapsed / checked.elapsed) * 100);
-  const cents = Math.round((team.cost - checked.cost) * 100);
-  const missed = solo.testsFailed;
-  $('#hero-time').innerHTML = `<strong><span data-count="${Math.abs(faster)}">${Math.abs(faster)}</span>%</strong><span>${faster >= 0 ? 'less' : 'more'} time than solo + checks.<br>${team.passed && checked.passed ? 'Both passed every test.' : 'See the test grids below.'}</span>`;
-  $('#hero-cost').innerHTML = cents === 0 ? `<strong>±<span data-count="0">0</span>¢</strong><span>API spend about the same<br>as solo + checks.</span>`
-    : `<strong>${cents > 0 ? '+' : '−'}<span data-count="${Math.abs(cents)}">${Math.abs(cents)}</span>¢</strong><span>${cents > 0 ? 'more' : 'less'} API spend than<br>solo + checks.</span>`;
-  $('#hero-miss').innerHTML = `<strong><span data-count="${missed}">${missed}</span></strong><span>test${missed === 1 ? '' : 's'} missed by the<br>ordinary solo (${shortTime(solo.elapsed)}).</span>`;
+  const run = runs[0];
+  $('#hero-time').innerHTML = `<strong><span data-count="${Math.round(run.elapsed)}">${Math.round(run.elapsed)}</span> s</strong><span>from start to<br>submitted code.</span>`;
+  $('#hero-cost').innerHTML = `<strong><span data-count="${Math.round(run.cost * 100)}">${Math.round(run.cost * 100)}</span>¢</strong><span>API cost for<br>${run.calls} model requests.</span>`;
+  $('#hero-tests').innerHTML = `<strong><span data-count="${run.testsPassed}">${run.testsPassed}</span>/${run.testsTotal}</strong><span>official tests<br>passed after submission.</span>`;
   $('#results-body').innerHTML = runs.map((run) => `<tr><th scope="row">${escapeHTML(run.label)}</th><td>${run.testsPassed}/${run.testsTotal}</td>${run.featureResults.map((fr) => `<td>${fr.testsPassed}/${fr.testsPassed + fr.testsFailed}</td>`).join('')}<td>${shortTime(run.elapsed)}</td><td>$${run.cost.toFixed(4)}</td></tr>`).join('');
 }
 
-/* ---------- 03 · Does it travel? Ten-task scoreboards ---------- */
+/* ---------- 02 · Four methods, ten tasks: the results plot ---------- */
+
+async function buildPlot() {
+  try {
+    const response = await fetch('./data/plot.json');
+    if (!response.ok) throw new Error('plot data unavailable');
+    const data = await response.json();
+    const range = (values) => { const lo = Math.round(Math.min(...values)), hi = Math.round(Math.max(...values)); return lo === hi ? `${lo} s` : `${lo}–${hi} s`; };
+    $('#plot-summary').innerHTML = data.methods.map((method) => {
+      const pts = data.points.filter((p) => p.method === method);
+      const passes = pts.reduce((sum, p) => sum + p.passes, 0), tasks = pts.reduce((sum, p) => sum + p.tasks, 0);
+      return `<li><strong>${escapeHTML(method)}</strong><span class="mono">${passes}/${tasks}</span><small>joint passes over ${pts.length} rounds · ${range(pts.map((p) => p.seconds))} per task</small></li>`;
+    }).join('');
+    $('#plot-body').innerHTML = data.points.map((p) => `<tr><th scope="row">${escapeHTML(p.method)}</th><td>${p.round}</td><td>${p.passes}/${p.tasks}</td><td>${p.seconds.toFixed(1)} s</td></tr>`).join('');
+  } catch {
+    $('#plot-summary').innerHTML = '<li>The per-round numbers could not load. The plot above shows the same data.</li>';
+  }
+}
+
+/* ---------- Earlier ten-task scoreboards (not shown; kept for restoring) ---------- */
 
 async function loadScoreboards() {
   try {
@@ -582,7 +597,7 @@ function setupReveal() {
   sections.forEach((el) => observer.observe(el));
 }
 
-$('#race-replay').addEventListener('click', () => { if (state.data) startRace(); });
+$('#race-replay')?.addEventListener('click', () => { if (state.data) startRace(); });
 
 /* ---------- Main loop ---------- */
 
@@ -790,18 +805,11 @@ dialog.addEventListener('click', (event) => { if (event.target === dialog) { con
 dialog.addEventListener('close', () => { if (state.data && resumeAfterDialog && state.time < currentRun().elapsed) setPlaying(true); });
 
 async function loadReplay() {
-  // The message export is optional: without it the replay falls back to curated message steps.
-  const messageRequest = fetch('./data/messages.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
   try {
     const response = await fetch('./data/replay.json');
     if (!response.ok) throw new Error(`Replay data returned HTTP ${response.status}`);
     const data = await response.json();
-    if (!Array.isArray(data.runs) || data.runs.length !== 3) throw new Error('The replay is incomplete.');
-    const messageData = await messageRequest;
-    const recorded = messageData?.cases?.[data.task.id];
-    const team = data.runs.find((run) => run.id === 'team');
-    // Same trial only: the exported clock must match the replay's.
-    if (team && recorded && Math.abs(recorded.elapsed - team.elapsed) < 0.5) team.messages = recorded.messages;
+    if (!Array.isArray(data.runs) || !data.runs.some((run) => run.id === 'team')) throw new Error('The replay is incomplete.');
     state.data = data;
     state.maxTime = Math.ceil(Math.max(...data.runs.map((run) => run.elapsed)) / 60) * 60;
     const sourceFiles = [...new Set(data.task.features.flatMap((feature) => feature.files))];
@@ -812,8 +820,7 @@ async function loadReplay() {
     TILES.push({ id: 'tests', dir: 'tests/', name: 'public tests', features: [] });
     $('#source-records').innerHTML = data.runs.map((run) => `<p><strong>${escapeHTML(run.label)} · ${run.calls} API requests</strong><br>${escapeHTML(run.source.trial)}<br>Official grading: ${Math.round(run.gradingSeconds)} s, outside the replay clock.</p>`).join('');
     buildResults();
-    buildRace();
-    loadScoreboards();
+    buildPlot();
     setupReveal();
     selectRun('team', { keepTime: false });
     $('#workspace').setAttribute('aria-busy', 'false');
