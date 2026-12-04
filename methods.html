@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1720">
+  <meta name="description" content="The four methods on our pass-rate versus completion-time plot: single agent, two agents without communication, dynamic reassignment, and coder + live tester, each with a one-sentence description and a workflow diagram.">
+  <title>Agent Replay · Methods</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./cases.css">
+  <link rel="stylesheet" href="./methods.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="./methods.js"></script>
+</head>
+<body class="methods-page">
+  <a class="skip-link" href="#method-list">Skip to methods</a>
+
+  <div class="hero hero-compact">
+    <div class="hero-glow" aria-hidden="true"><span></span><span></span></div>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="Agent Replay home"><svg class="bot" viewBox="0 0 40 40" aria-hidden="true"><rect class="bot-body" x="4" y="7" width="32" height="27" rx="9"/><g class="bot-eyes"><rect x="14" y="17" width="4" height="7" rx="2"/><rect x="22" y="17" width="4" height="7" rx="2"/></g><path class="bot-antenna" d="M20 7V3"/></svg><span>agent<span class="brand-light">replay</span></span></a>
+      <nav aria-label="Main navigation"><a href="./index.html">Replay</a><a href="./index.html#race">Race</a><a href="./cases.html">Ten tasks</a><a class="nav-active" href="./methods.html" aria-current="page">Methods</a></nav>
+    </header>
+    <section class="hero-intro" aria-labelledby="methods-title">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span id="method-eyebrow">FOUR METHODS</span></p>
+      <h1 id="methods-title">Four ways to split the work, <em>one diagram each.</em></h1>
+      <p class="hero-copy">The methods on our results plot: one agent alone, two agents that never talk, a planner that keeps re-splitting the work, and a coder paired with a live tester.</p>
+    </section>
+  </div>
+
+  <main>
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="section-title"><span class="section-num">01</span><h2 id="map-title">The method <em>map.</em></h2><p>Two baselines and two team methods. Select a method to jump to its workflow.</p></div>
+      <div class="method-map" id="method-map"><p class="loading-copy">Loading methods…</p></div>
+      <ul class="map-key" aria-label="Status legend">
+        <li><i class="mk mk-canonical" aria-hidden="true"></i>highest pass rate</li>
+        <li><i class="mk mk-done" aria-hidden="true"></i>completed</li>
+      </ul>
+    </section>
+
+    <section class="list-section" aria-labelledby="list-title">
+      <div class="section-title"><span class="section-num">02</span><h2 id="list-title">The <em>workflows.</em></h2><p>Each card animates its method with little robots, then lays out the full workflow. Stacked boxes run at the same time.</p></div>
+      <div class="blocks-panel">
+        <p class="blocks-title"><strong>The basic blocks.</strong> Every animation below is assembled from these actions. Robots are agents; the square of puzzle pieces is the task.</p>
+        <ul class="block-key" id="block-key" aria-label="Action blocks"></ul>
+      </div>
+      <ul class="actor-key" id="actor-key" aria-label="Who does each step"></ul>
+      <div class="inputs-panel" hidden>
+        <ul class="inputs-key" id="inputs-key" aria-label="Input labels"></ul>
+      </div>
+      <div class="method-list" id="method-list" aria-live="polite"></div>
+      <p class="omitted-note">These are the four methods on the results plot. Other procedures the project tried stay in the research repository.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="./index.html">agent<span class="brand-light">replay</span></a><p>Keep the counterexamples in view.</p><span>FROM BRANCHES main · approach2-dynamic-allocation</span></footer>
+</body>
+</html>
