@@ -5244,7 +5244,7 @@
     "One recorded attempt per method; 24 denotes test executions per final submission, not 24 attempts.",
     "All clocks start at workflow entry and end when source is frozen. Setup, API waits, tools, communication, integration and public verification are included; image preparation and official grading are separate.",
     "The ordinary solo was run on November 27, 2026, solo with checks on November 28, and coder + live tester on December 4, in UTC.",
-    "The coder + live tester run is its first recorded DSPy attempt (round 0). Its three DSPy rounds all passed, in 152, 178 and 292 s; the replayed run is the middle one.",
+    "The coder + live tester run is its first recorded DSPy attempt (round 0). Its four DSPy rounds all passed, in 152, 178, 292 and 438 s.",
     "This is a retrospective replay of selected observable actions, not a live execution or a record of agent reasoning.",
     "Tool-action labels are curated summaries of saved commands; milestone timestamps come from recorded worker-step ends (submission signals use the Submitted tool-event end). Phase blocks are a coarse grouping of recorded transitions.",
     "The checked single agent retained its conversation and authored its own check set; in coder + live tester a second agent checks the coder's code while it is written. These are complete workflow comparisons, not an isolated test of scheduling.",

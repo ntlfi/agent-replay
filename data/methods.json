@@ -1,308 +1,304 @@
 {
- "schemaVersion": 2,
- "note": "The four methods shown on the pass-rate versus completion-time plot. Numbers are copied from the plot's result files. Earlier methods are kept in archive/ (not published).",
- "inputs": {},
- "actors": {
-  "solo": {
-   "label": "Single agent",
-   "short": "Solo agent",
-   "kind": "model",
-   "color": "#d4791a"
-  },
-  "a1": {
-   "label": "Agent 1",
-   "short": "Agent 1",
-   "kind": "model",
-   "color": "#0b7f57"
-  },
-  "a2": {
-   "label": "Agent 2",
-   "short": "Agent 2",
-   "kind": "model",
-   "color": "#2f74d0"
-  },
-  "lead": {
-   "label": "Planner or controller model",
-   "short": "Lead",
-   "kind": "lead",
-   "color": "#132833"
-  },
-  "harness": {
-   "label": "Harness (code, no model)",
-   "short": "Harness",
-   "kind": "system",
-   "color": "#587389"
-  },
-  "grader": {
-   "label": "Official grader",
-   "short": "Grader",
-   "kind": "grader",
-   "color": "#34516a"
-  }
- },
- "families": [
-  {
-   "id": "baselines",
-   "label": "Baselines",
-   "short": "Baseline",
-   "branch": "main"
-  },
-  {
-   "id": "team",
-   "label": "Team methods",
-   "short": "Team",
-   "branch": "main · approach2-dynamic-allocation"
-  }
- ],
- "methods": [
-  {
-   "id": "single-agent",
-   "family": "baselines",
-   "status": "completed",
-   "statusText": "3 rounds",
-   "short": "Single agent",
-   "name": "Single agent",
-   "description": "One agent gets both features and implements them alone.",
-   "agents": "1 agent",
-   "result": "16/30 over three rounds · 151–220 s per task",
-   "source": "main · CooperBench solo setting (historical baseline)",
-   "note": "Historical runs from last week's baseline; exact timer boundaries were not recorded.",
-   "workflow": [
-    {
-     "title": "Assign",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Both features to one agent"
-      }
-     ]
+  "schemaVersion": 2,
+  "note": "The four methods shown on the pass-rate versus completion-time plot. Numbers are copied from the plot's result files. Earlier methods are kept in archive/ (not published).",
+  "inputs": {},
+  "actors": {
+    "solo": {
+      "label": "Single agent",
+      "short": "Solo agent",
+      "kind": "model",
+      "color": "#d4791a"
     },
-    {
-     "title": "Build both",
-     "lanes": [
-      {
-       "actor": "solo",
-       "text": "Implement and test both features (≤100 steps)"
-      }
-     ]
+    "a1": {
+      "label": "Agent 1",
+      "short": "Agent 1",
+      "kind": "model",
+      "color": "#0b7f57"
     },
-    {
-     "title": "Submit",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Freeze the agent's patch"
-      }
-     ]
+    "a2": {
+      "label": "Agent 2",
+      "short": "Agent 2",
+      "kind": "model",
+      "color": "#2f74d0"
     },
-    {
-     "title": "Grade",
-     "lanes": [
-      {
-       "actor": "grader",
-       "text": "Hidden tests for both features"
-      }
-     ]
+    "lead": {
+      "label": "Planner or controller model",
+      "short": "Lead",
+      "kind": "lead",
+      "color": "#132833"
+    },
+    "harness": {
+      "label": "Harness (code, no model)",
+      "short": "Harness",
+      "kind": "system",
+      "color": "#587389"
+    },
+    "grader": {
+      "label": "Official grader",
+      "short": "Grader",
+      "kind": "grader",
+      "color": "#34516a"
     }
-   ]
   },
-  {
-   "id": "two-agents-no-comm",
-   "family": "baselines",
-   "status": "completed",
-   "statusText": "3 rounds",
-   "short": "No communication",
-   "name": "Two agents, no communication",
-   "description": "Each agent implements one feature in its own workspace, and they never talk.",
-   "agents": "2 agents",
-   "result": "3/30 over three rounds · 200–315 s per task",
-   "source": "main · CooperBench cooperative setting without messaging (historical baseline)",
-   "note": "Historical runs from last week's baseline. Most failures come from patches that clash when merged.",
-   "workflow": [
+  "families": [
     {
-     "title": "Assign",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "One feature per agent"
-      }
-     ]
+      "id": "baselines",
+      "label": "Baselines",
+      "short": "Baseline",
+      "branch": "main"
     },
     {
-     "title": "Implement",
-     "lanes": [
-      {
-       "actor": "a1",
-       "text": "Build its feature alone"
-      },
-      {
-       "actor": "a2",
-       "text": "Build its feature alone"
-      }
-     ]
-    },
-    {
-     "title": "Merge & grade",
-     "lanes": [
-      {
-       "actor": "grader",
-       "text": "Merge both patches, run all hidden tests"
-      }
-     ]
+      "id": "team",
+      "label": "Team methods",
+      "short": "Team",
+      "branch": "main · approach2-dynamic-allocation"
     }
-   ]
-  },
-  {
-   "id": "dynamic-reassignment",
-   "family": "team",
-   "status": "completed",
-   "statusText": "3 rounds",
-   "short": "Dynamic",
-   "name": "Dynamic reassignment",
-   "description": "A planner splits the work, then a controller watches the agents and re-splits it when they collide or stall.",
-   "agents": "2 agents + planner + controller model",
-   "result": "16/30 over three rounds · 206–247 s per task",
-   "source": "approach2-dynamic-allocation · policies/dynamic.py",
-   "note": "Historical runs. Their starting plans came from earlier planner runs; the planning time is added back to each task.",
-   "workflow": [
+  ],
+  "methods": [
     {
-     "title": "Plan",
-     "lanes": [
-      {
-       "actor": "lead",
-       "who": "Planner",
-       "text": "Owners and interface contracts"
-      }
-     ]
+      "id": "single-agent",
+      "family": "baselines",
+      "status": "completed",
+      "statusText": "3 rounds",
+      "short": "Single agent",
+      "name": "Single agent",
+      "description": "One agent gets both features and implements them alone.",
+      "agents": "1 agent",
+      "result": "16/30 over three rounds · 151–220 s per task",
+      "source": "main · CooperBench solo setting (historical baseline)",
+      "workflow": [
+        {
+          "title": "Assign",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Both features to one agent"
+            }
+          ]
+        },
+        {
+          "title": "Build both",
+          "lanes": [
+            {
+              "actor": "solo",
+              "text": "Implement and test both features (≤100 steps)"
+            }
+          ]
+        },
+        {
+          "title": "Submit",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Freeze the agent's patch"
+            }
+          ]
+        },
+        {
+          "title": "Grade",
+          "lanes": [
+            {
+              "actor": "grader",
+              "text": "Hidden tests for both features"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Implement",
-     "msg": "Messaging allowed",
-     "msgShort": "messages",
-     "lanes": [
-      {
-       "actor": "a1",
-       "text": "Build its share"
-      },
-      {
-       "actor": "a2",
-       "text": "Build its share"
-      }
-     ]
+      "id": "two-agents-no-comm",
+      "family": "baselines",
+      "status": "completed",
+      "statusText": "3 rounds",
+      "short": "No communication",
+      "name": "Two agents, no communication",
+      "description": "Each agent implements one feature in its own workspace, and they never talk.",
+      "agents": "2 agents",
+      "result": "3/30 over three rounds · 200–315 s per task",
+      "source": "main · CooperBench cooperative setting without messaging (historical baseline)",
+      "workflow": [
+        {
+          "title": "Assign",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "One feature per agent"
+            }
+          ]
+        },
+        {
+          "title": "Implement",
+          "lanes": [
+            {
+              "actor": "a1",
+              "text": "Build its feature alone"
+            },
+            {
+              "actor": "a2",
+              "text": "Build its feature alone"
+            }
+          ]
+        },
+        {
+          "title": "Merge & grade",
+          "lanes": [
+            {
+              "actor": "grader",
+              "text": "Merge both patches, run all hidden tests"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Monitor",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Every 20 s: overlap, conflicts, idling"
-      }
-     ]
+      "id": "dynamic-reassignment",
+      "family": "team",
+      "status": "completed",
+      "statusText": "3 rounds",
+      "short": "Dynamic",
+      "name": "Dynamic reassignment",
+      "description": "A planner splits the work, then a controller watches the agents and re-splits it when they collide or stall.",
+      "agents": "2 agents + planner + controller model",
+      "result": "16/30 over three rounds · 206–247 s per task",
+      "source": "approach2-dynamic-allocation · policies/dynamic.py",
+      "workflow": [
+        {
+          "title": "Plan",
+          "lanes": [
+            {
+              "actor": "lead",
+              "who": "Planner",
+              "text": "Owners and interface contracts"
+            }
+          ]
+        },
+        {
+          "title": "Implement",
+          "msg": "Messaging allowed",
+          "msgShort": "messages",
+          "lanes": [
+            {
+              "actor": "a1",
+              "text": "Build its share"
+            },
+            {
+              "actor": "a2",
+              "text": "Build its share"
+            }
+          ]
+        },
+        {
+          "title": "Monitor",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Every 20 s: overlap, conflicts, idling"
+            }
+          ]
+        },
+        {
+          "title": "Revise",
+          "loop": "≤4 times, ≥90 s apart",
+          "lanes": [
+            {
+              "actor": "lead",
+              "who": "Controller",
+              "text": "Reassign work or set a contract"
+            }
+          ]
+        },
+        {
+          "title": "Directive",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Deliver the new split to both agents"
+            }
+          ]
+        },
+        {
+          "title": "Merge & grade",
+          "lanes": [
+            {
+              "actor": "grader",
+              "text": "Merge both patches, run all hidden tests"
+            }
+          ]
+        }
+      ]
     },
     {
-     "title": "Revise",
-     "loop": "≤4 times, ≥90 s apart",
-     "lanes": [
-      {
-       "actor": "lead",
-       "who": "Controller",
-       "text": "Reassign work or set a contract"
-      }
-     ]
-    },
-    {
-     "title": "Directive",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Deliver the new split to both agents"
-      }
-     ]
-    },
-    {
-     "title": "Merge & grade",
-     "lanes": [
-      {
-       "actor": "grader",
-       "text": "Merge both patches, run all hidden tests"
-      }
-     ]
+      "id": "coder-live-tester",
+      "family": "team",
+      "status": "canonical",
+      "statusText": "Highest pass rate · 4 rounds",
+      "short": "Coder + tester",
+      "name": "Coder + live tester",
+      "description": "One agent writes all the code while the other keeps testing the latest version and reports failures.",
+      "agents": "2 agents (coder, tester)",
+      "result": "30/40 over four rounds · 230–318 s per task",
+      "source": "main · benchmarks/cooper_v41_driver_navigator_v3.py",
+      "workflow": [
+        {
+          "title": "Assign",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Coder gets every feature; tester gets none"
+            }
+          ]
+        },
+        {
+          "title": "Code",
+          "msg": "Failure reports",
+          "msgShort": "reports",
+          "lanes": [
+            {
+              "actor": "a1",
+              "who": "Coder",
+              "text": "Implement every feature (≤100 turns)"
+            },
+            {
+              "actor": "a2",
+              "who": "Tester",
+              "text": "Write checks from the feature descriptions"
+            }
+          ]
+        },
+        {
+          "title": "Check",
+          "loop": "each code change",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Copy the coder's latest code to the tester"
+            },
+            {
+              "actor": "a2",
+              "who": "Tester",
+              "text": "Re-run checks, report what fails"
+            }
+          ]
+        },
+        {
+          "title": "Submit",
+          "lanes": [
+            {
+              "actor": "harness",
+              "text": "Freeze the coder's patch (no review stage)"
+            }
+          ]
+        },
+        {
+          "title": "Grade",
+          "lanes": [
+            {
+              "actor": "grader",
+              "text": "Hidden tests for both features"
+            }
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "coder-live-tester",
-   "family": "team",
-   "status": "canonical",
-   "statusText": "Highest pass rate · 3 rounds",
-   "short": "Coder + tester",
-   "name": "Coder + live tester",
-   "description": "One agent writes all the code while the other keeps testing the latest version and reports failures.",
-   "agents": "2 agents (coder, tester)",
-   "result": "22/30 over three rounds · 230–318 s per task",
-   "source": "main · benchmarks/cooper_v41_driver_navigator_v3.py",
-   "note": "Fresh runs on this machine. Times leave out waiting on Google's API \"high demand\" retries.",
-   "workflow": [
-    {
-     "title": "Assign",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Coder gets every feature; tester gets none"
-      }
-     ]
-    },
-    {
-     "title": "Code",
-     "msg": "Failure reports",
-     "msgShort": "reports",
-     "lanes": [
-      {
-       "actor": "a1",
-       "who": "Coder",
-       "text": "Implement every feature (≤100 turns)"
-      },
-      {
-       "actor": "a2",
-       "who": "Tester",
-       "text": "Write checks from the feature descriptions"
-      }
-     ]
-    },
-    {
-     "title": "Check",
-     "loop": "each code change",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Copy the coder's latest code to the tester"
-      },
-      {
-       "actor": "a2",
-       "who": "Tester",
-       "text": "Re-run checks, report what fails"
-      }
-     ]
-    },
-    {
-     "title": "Submit",
-     "lanes": [
-      {
-       "actor": "harness",
-       "text": "Freeze the coder's patch (no review stage)"
-      }
-     ]
-    },
-    {
-     "title": "Grade",
-     "lanes": [
-      {
-       "actor": "grader",
-       "text": "Hidden tests for both features"
-      }
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
