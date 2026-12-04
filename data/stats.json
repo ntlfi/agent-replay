@@ -8,7 +8,7 @@
   },
   {
    "id": "dynamic",
-   "label": "Dynamic reassignment",
+   "label": "Dynamic assignment",
    "color": "#f47230"
   },
   {
@@ -1361,7 +1361,7 @@
  "measurement": [
   "Each attempt is one CooperBench task in one plotted round; a joint pass means both features passed the official tests.",
   "Single agent and two agents without communication are historical runs (three rounds); time is the recorded run duration and model calls are agent steps.",
-  "Dynamic reassignment is historical (three rounds). Its runs loaded plans made by earlier planner runs; the measured time and cost to create each plan are added back. Model calls include the planner and controller.",
+  "Dynamic assignment is historical (three rounds). Its runs loaded plans made by earlier planner runs; the measured time and cost to create each plan are added back. Model calls include the planner and controller.",
   "Coder + live tester shows rounds 0, 1 and 3; round 2 ran during heavy Google API errors and is left off at the user's request. Times exclude operator pauses and the coder's Google \"high demand\" retry waits, and include each round's share of image download and startup.",
   "Costs are recorded model charges. Clock boundaries differ between historical and current runs, so small time differences are not meaningful.",
   "These ten tasks were studied repeatedly during method development; they are not an unseen test set."

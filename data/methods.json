@@ -151,12 +151,12 @@
       ]
     },
     {
-      "id": "dynamic-reassignment",
+      "id": "dynamic-assignment",
       "family": "team",
       "status": "completed",
       "statusText": "3 rounds",
       "short": "Dynamic",
-      "name": "Dynamic reassignment",
+      "name": "Dynamic assignment",
       "description": "A planner splits the work, then a controller watches the agents and re-splits it when they collide or stall.",
       "agents": "2 agents + planner + controller model",
       "result": "16/30 over three rounds · 206–247 s per task",

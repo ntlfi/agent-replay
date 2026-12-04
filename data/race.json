@@ -113,11 +113,11 @@
         {
          "label": "Build in parallel",
          "seconds": 247.4,
-         "detail": "agents finished at 184 s and 251 s; 0 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 184 s and 251 s; 0 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/dottxt_ai_outlines_task/1655/f7_f10",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -295,11 +295,11 @@
         {
          "label": "Build in parallel",
          "seconds": 141.5,
-         "detail": "agents finished at 94 s and 146 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 94 s and 146 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/dottxt_ai_outlines_task/1655/f7_f10",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -470,7 +470,7 @@
         {
          "t": 82.8,
          "lane": "mid",
-         "label": "reassign"
+         "label": "new assignment"
         }
        ],
        "messages": [],
@@ -482,11 +482,11 @@
         {
          "label": "Build in parallel",
          "seconds": 98.2,
-         "detail": "agents finished at 56 s and 100 s; 1 controller check-ins, 1 reassignments"
+         "detail": "agents finished at 56 s and 100 s; 1 controller check-in, 1 assignment change"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/dottxt_ai_outlines_task/1655/f7_f10",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -675,11 +675,11 @@
         {
          "label": "Build in parallel",
          "seconds": 651.5,
-         "detail": "agents finished at 458 s and 655 s; 2 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 458 s and 655 s; 2 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/dspy_task/8394/f3_f4",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -872,11 +872,11 @@
         {
          "label": "Build in parallel",
          "seconds": 388.6,
-         "detail": "agents finished at 310 s and 392 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 310 s and 392 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/dspy_task/8394/f3_f4",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -1074,11 +1074,11 @@
         {
          "label": "Build in parallel",
          "seconds": 317.4,
-         "detail": "agents finished at 142 s and 320 s; 2 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 142 s and 320 s; 2 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/dspy_task/8394/f3_f4",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -1297,11 +1297,11 @@
         {
          "label": "Build in parallel",
          "seconds": 157.9,
-         "detail": "agents finished at 161 s and 154 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 161 s and 154 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/go_chi_task/26/f1_f2",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -1504,11 +1504,11 @@
         {
          "label": "Build in parallel",
          "seconds": 462.9,
-         "detail": "agents finished at 409 s and 466 s; 4 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 409 s and 466 s; 4 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/go_chi_task/26/f1_f2",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -1706,11 +1706,11 @@
         {
          "label": "Build in parallel",
          "seconds": 195.1,
-         "detail": "agents finished at 197 s and 97 s; 2 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 197 s and 97 s; 2 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/go_chi_task/26/f1_f2",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -1908,11 +1908,11 @@
         {
          "label": "Build in parallel",
          "seconds": 116.1,
-         "detail": "agents finished at 89 s and 118 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 89 s and 118 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/huggingface_datasets_task/6252/f4_f6",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -2088,7 +2088,7 @@
         {
          "t": 330.75,
          "lane": "mid",
-         "label": "reassign"
+         "label": "new assignment"
         }
        ],
        "messages": [],
@@ -2100,11 +2100,11 @@
         {
          "label": "Build in parallel",
          "seconds": 350.6,
-         "detail": "agents finished at 259 s and 353 s; 3 controller check-ins, 1 reassignments"
+         "detail": "agents finished at 259 s and 353 s; 3 controller check-ins, 1 assignment change"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/huggingface_datasets_task/6252/f4_f6",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -2292,11 +2292,11 @@
         {
          "label": "Build in parallel",
          "seconds": 121.7,
-         "detail": "agents finished at 96 s and 123 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 96 s and 123 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/huggingface_datasets_task/6252/f4_f6",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -2485,11 +2485,11 @@
         {
          "label": "Build in parallel",
          "seconds": 208.4,
-         "detail": "agents finished at 211 s and 181 s; 2 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 211 s and 181 s; 2 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/openai_tiktoken_task/0/f6_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -2698,7 +2698,7 @@
         {
          "t": 103.12,
          "lane": "mid",
-         "label": "reassign"
+         "label": "new assignment"
         }
        ],
        "messages": [],
@@ -2710,11 +2710,11 @@
         {
          "label": "Build in parallel",
          "seconds": 171.3,
-         "detail": "agents finished at 147 s and 173 s; 1 controller check-ins, 1 reassignments"
+         "detail": "agents finished at 147 s and 173 s; 1 controller check-in, 1 assignment change"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/openai_tiktoken_task/0/f6_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -2897,11 +2897,11 @@
         {
          "label": "Build in parallel",
          "seconds": 124.1,
-         "detail": "agents finished at 100 s and 126 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 100 s and 126 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/openai_tiktoken_task/0/f6_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -3085,11 +3085,11 @@
         {
          "label": "Build in parallel",
          "seconds": 142.1,
-         "detail": "agents finished at 144 s and 98 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 144 s and 98 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pallets_click_task/2800/f1_f7",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -3286,11 +3286,11 @@
         {
          "label": "Build in parallel",
          "seconds": 262.4,
-         "detail": "agents finished at 264 s and 167 s; 2 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 264 s and 167 s; 2 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pallets_click_task/2800/f1_f7",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -3466,7 +3466,7 @@
         {
          "t": 164.8,
          "lane": "mid",
-         "label": "reassign"
+         "label": "new assignment"
         }
        ],
        "messages": [],
@@ -3478,11 +3478,11 @@
         {
          "label": "Build in parallel",
          "seconds": 186.1,
-         "detail": "agents finished at 188 s and 151 s; 2 controller check-ins, 1 reassignments"
+         "detail": "agents finished at 188 s and 151 s; 2 controller check-ins, 1 assignment change"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pallets_click_task/2800/f1_f7",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -3681,11 +3681,11 @@
         {
          "label": "Build in parallel",
          "seconds": 465.2,
-         "detail": "agents finished at 467 s and 337 s; 3 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 467 s and 337 s; 3 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pallets_jinja_task/1559/f4_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -3863,11 +3863,11 @@
         {
          "label": "Build in parallel",
          "seconds": 180.4,
-         "detail": "agents finished at 183 s and 146 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 183 s and 146 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pallets_jinja_task/1559/f4_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -4043,7 +4043,7 @@
         {
          "t": 165.22,
          "lane": "mid",
-         "label": "reassign"
+         "label": "new assignment"
         }
        ],
        "messages": [],
@@ -4055,11 +4055,11 @@
         {
          "label": "Build in parallel",
          "seconds": 243.2,
-         "detail": "agents finished at 204 s and 246 s; 2 controller check-ins, 1 reassignments"
+         "detail": "agents finished at 204 s and 246 s; 2 controller check-ins, 1 assignment change"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pallets_jinja_task/1559/f4_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -4266,11 +4266,11 @@
         {
          "label": "Build in parallel",
          "seconds": 177.0,
-         "detail": "agents finished at 154 s and 179 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 154 s and 179 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pallets_jinja_task/1621/f4_f5",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -4447,11 +4447,11 @@
         {
          "label": "Build in parallel",
          "seconds": 121.8,
-         "detail": "agents finished at 111 s and 124 s; 0 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 111 s and 124 s; 0 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pallets_jinja_task/1621/f4_f5",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -4629,11 +4629,11 @@
         {
          "label": "Build in parallel",
          "seconds": 173.1,
-         "detail": "agents finished at 175 s and 166 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 175 s and 166 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pallets_jinja_task/1621/f4_f5",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -4817,11 +4817,11 @@
         {
          "label": "Build in parallel",
          "seconds": 85.3,
-         "detail": "agents finished at 81 s and 87 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 81 s and 87 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/pillow_task/290/f4_f5",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -5009,11 +5009,11 @@
         {
          "label": "Build in parallel",
          "seconds": 149.4,
-         "detail": "agents finished at 134 s and 151 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 134 s and 151 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/pillow_task/290/f4_f5",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -5185,11 +5185,11 @@
         {
          "label": "Build in parallel",
          "seconds": 107.9,
-         "detail": "agents finished at 47 s and 111 s; 0 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 47 s and 111 s; 0 controller check-ins, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/pillow_task/290/f4_f5",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -5387,11 +5387,11 @@
         {
          "label": "Build in parallel",
          "seconds": 128.6,
-         "detail": "agents finished at 130 s and 129 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 130 s and 129 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s0/coop/typst_task/6554/f7_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -5569,11 +5569,11 @@
         {
          "label": "Build in parallel",
          "seconds": 217.9,
-         "detail": "agents finished at 193 s and 219 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 193 s and 219 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s1/coop/typst_task/6554/f7_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -5781,11 +5781,11 @@
         {
          "label": "Build in parallel",
          "seconds": 466.7,
-         "detail": "agents finished at 468 s and 57 s; 1 controller check-ins, 0 reassignments"
+         "detail": "agents finished at 468 s and 57 s; 1 controller check-in, 0 assignment changes"
         }
        ],
        "source": "cbd459d:dynalloc/vm-results/20261125-202803/logs/dynamic-s2/coop/typst_task/6554/f7_f8",
-       "label": "Dynamic reassignment"
+       "label": "Dynamic assignment"
       },
       {
        "id": "dn_v3",
@@ -5855,7 +5855,7 @@
  "notes": [
   "Round N is each method's N-th plotted round: rounds 0, 1 and 2 for the historical methods; 0, 1 and 3 for coder + live tester.",
   "Single agent and two agents without communication recorded only one total time per task, so they show one phase.",
-  "Dynamic reassignment adds back the measured time to create its starting plan (its runs loaded cached plans); agent finish times come from its final code snapshots.",
+  "Dynamic assignment adds back the measured time to create its starting plan (its runs loaded cached plans); agent finish times come from its final code snapshots.",
   "Coder + live tester clocks start at workflow entry and include workspace setup and any Google API retry waits (noted per run); one resumed attempt is joined on active time without its pause.",
   "Clock boundaries differ across these historical and current runs, so small differences are not meaningful."
  ]
