@@ -43,14 +43,14 @@ function buildOverview() {
 
 /* ---------- 02 · Pass rate and time: small multiples, one method highlighted per panel ---------- */
 function buildMultiples() {
-  const W = 320, H = 236, L = 42, R = 14, T = 14, B = 38;
+  const W = 320, H = 244, L = 46, R = 14, T = 14, B = 46;
   const xMax = Math.max(400, Math.ceil(Math.max(...DATA.summary.flatMap((s) => s.roundPoints.map((p) => p.seconds))) / 100) * 100);
   const x = (s) => L + (s / xMax) * (W - L - R);
   const y = (p) => T + (1 - p) * (H - T - B);
   const all = DATA.summary.flatMap((s) => s.roundPoints.map((p) => ({ ...p, method: s.method })));
   const grid = [0, 0.25, 0.5, 0.75, 1].map((p) => `<line class="mg" x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}"/><text class="ma" x="${L - 6}" y="${y(p) + 4}" text-anchor="end">${Math.round(p * 100)}</text>`).join('')
-    + Array.from({ length: xMax / 100 + 1 }, (_, i) => i * 100).map((s) => `<text class="ma" x="${x(s)}" y="${H - B + 16}" text-anchor="middle">${s}</text>`).join('')
-    + `<text class="mt" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">seconds per task</text><text class="mt" transform="translate(11 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">joint pass %</text>`;
+    + Array.from({ length: xMax / 100 + 1 }, (_, i) => i * 100).map((s) => `<text class="ma" x="${x(s)}" y="${H - B + 18}" text-anchor="middle">${s}</text>`).join('')
+    + `<text class="mt" x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">seconds per task</text><text class="mt" transform="translate(12 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">joint pass %</text>`;
   $('#multiples').innerHTML = DATA.methods.map((m) => {
     const s = DATA.summary.find((v) => v.method === m.id);
     const pts = s.roundPoints.map((p) => ({ ...p, rate: p.passes / 10 }));
@@ -88,14 +88,14 @@ const median = (xs) => { const v = [...xs].sort((a, b) => a - b); const m = Math
 
 /* ---------- 03 · Every attempt: strip plot of time per attempt, pass vs fail ---------- */
 function buildStrip() {
-  const W = 960, rowH = 70, top = 10, labelW = 200, right = 24, axisH = 40;
+  const W = 960, rowH = 78, top = 10, labelW = 272, right = 24, axisH = 48;
   const H = top + DATA.methods.length * rowH + axisH;
   const xMax = Math.ceil(Math.max(...DATA.attempts.map((a) => a.seconds)) / 100) * 100;
   const x = (v) => labelW + (v / xMax) * (W - labelW - right);
   const rounds = (id) => [...new Set(DATA.attempts.filter((a) => a.method === id).map((a) => a.round))].sort((a, b) => a - b);
   let svg = '';
   for (let t = 0; t <= xMax; t += 100) {
-    svg += `<line class="sg" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + DATA.methods.length * rowH}"/><text class="sa" x="${x(t)}" y="${top + DATA.methods.length * rowH + 18}" text-anchor="middle">${t}</text>`;
+    svg += `<line class="sg" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + DATA.methods.length * rowH}"/><text class="sa" x="${x(t)}" y="${top + DATA.methods.length * rowH + 20}" text-anchor="middle">${t}</text>`;
   }
   svg += `<text class="st" x="${(labelW + W - right) / 2}" y="${H - 4}" text-anchor="middle">seconds per task</text>`;
   DATA.methods.forEach((m, i) => {
@@ -104,7 +104,7 @@ function buildStrip() {
     const rs = rounds(m.id);
     const med = median(rows.map((a) => a.seconds));
     svg += `<line class="sr" x1="${labelW}" x2="${W - right}" y1="${cy}" y2="${cy}"/>`;
-    svg += `<text class="sl" x="0" y="${cy - 4}">${escapeHTML(m.label)}</text><text class="ss" x="0" y="${cy + 14}">median ${Math.round(med)} s · ${rows.filter((a) => a.passed).length}/${rows.length} passed</text>`;
+    svg += `<text class="sl" x="0" y="${cy - 5}">${escapeHTML(m.label)}</text><text class="ss" x="0" y="${cy + 16}">median ${Math.round(med)} s · ${rows.filter((a) => a.passed).length}/${rows.length} passed</text>`;
     svg += `<line class="smed" x1="${x(med)}" x2="${x(med)}" y1="${cy - 22}" y2="${cy + 22}"/>`;
     rows.forEach((a) => {
       const dy = (rs.indexOf(a.round) - (rs.length - 1) / 2) * 11;

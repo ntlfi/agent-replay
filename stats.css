@@ -112,3 +112,48 @@
 .solved-row b { font-size: 14px; font-weight: 600; color: var(--ink); text-align: right; }
 @media (max-width: 900px) { .solved-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .solved-row { grid-template-columns: 1fr 64px; } .solved-name { grid-column: 1 / -1; } }
+
+/* Larger type on the Statistics page (user request, 2026-12-04). */
+.stats-page .section-title p { font-size: 19px; max-width: 640px; }
+.stats-page .kpi-table thead th { font-size: 14px; }
+.stats-page .kpi-table tbody th { font-size: 17px; }
+.stats-page .kpi-table tbody th small { font-size: 14px; }
+.stats-page .meter-value b { font-size: 19px; }
+.stats-page .meter-value small { font-size: 14px; }
+.stats-page .multiple figcaption { font-size: 17px; }
+.stats-page .multiple figcaption .mono { font-size: 15px; }
+.stats-page .multiple .ma { font-size: 13px; }
+.stats-page .multiple .mt { font-size: 13.5px; }
+.stats-page .dot-key, .stats-page .cons-key { font-size: 15px; }
+.stats-page .strip-svg .sa { font-size: 14px; }
+.stats-page .strip-svg .st { font-size: 15px; }
+.stats-page .strip-svg .sl { font-size: 17px; }
+.stats-page .strip-svg .ss { font-size: 14.5px; }
+.stats-page .cons-row, .stats-page .cons-axis { grid-template-columns: 290px 1fr; }
+.stats-page .cons-name { font-size: 17px; }
+.stats-page .cons-seg { font-size: 16px; }
+.stats-page .cons-bar { height: 40px; }
+.stats-page .cons-ticks i { font-size: 13px; }
+.stats-page .solved-card figcaption { font-size: 18px; }
+.stats-page .solved-row { grid-template-columns: 230px 1fr 84px; }
+.stats-page .solved-name { font-size: 16px; }
+.stats-page .solved-row b { font-size: 17px; }
+.stats-page .solved-track { height: 14px; }
+.stats-page .metric-switch .round-button { font-size: 15px; padding: 8px 16px; }
+.stats-page .hm-row { grid-template-columns: 180px repeat(4, minmax(0, 1fr)); }
+.stats-page .hm-head span { font-size: 15px; }
+.stats-page .hm-task { font-size: 17px; }
+.stats-page .hm-cell { min-height: 50px; }
+.stats-page .hm-cell b { font-size: 17px; }
+.stats-page .hm-cell small { font-size: 13px; }
+.stats-page .heat-scale { font-size: 15px; }
+.stats-page .table-view summary { font-size: 16px; }
+.stats-page .results-table { font-size: 16px; }
+.stats-page .results-table thead th { font-size: 14px; }
+.stats-page .measure-title { font-size: 21px; }
+.stats-page .measure-list { font-size: 17px; }
+.stats-page .stats-tooltip { font-size: 15px; max-width: 360px; }
+.stats-page .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.stats-page .multiple { padding: 18px 18px 10px; }
+@media (max-width: 640px) { .stats-page .cons-row, .stats-page .cons-axis { grid-template-columns: 1fr; } .stats-page .multiples { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .stats-page .solved-row { grid-template-columns: 1fr 76px; } }
